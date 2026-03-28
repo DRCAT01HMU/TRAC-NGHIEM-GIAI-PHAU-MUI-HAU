@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRẮC NGHIỆM GIẢI PHẪU MŨI - HẦU</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #7dd3fc; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #0284c7; }
+        .option-transition { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        const rawQuizData = `
+CÂU HỎI TRẮC NGHIỆM GIẢI PHẪU GIẢI PHẪU MŨI – HẦU
+TEAMDRCAT
+Tài liệu được biên soạn dựa trên kiến thức chuẩn Y HÀ NỘI
+ 
+Phần I: Giải phẫu Mũi và các Xoang Cạnh Mũi 
+Mục 1.: Mũi Ngoài - Khung Xương Sụn và Cấu Trúc Bề Mặt 
+Câu 1. Khung xương chống đỡ cho phần trên của mũi ngoài được tạo nên bởi các xương nào sau đây?
+A. Xương mũi, xương lệ, và mỏm trán của xương hàm trên.
+B. Xương mũi, mỏm trán của xương hàm trên, và mỏm mũi của xương trán.
+C. Xương sàng, xương lá mía, và xương mũi.
+D. Xương hàm trên, xương gò má, và xương mũi.
+Đáp án: B
+Giải thích: Phần trên của mũi ngoài có cấu trúc cứng, được chống đỡ bởi một khung xương. Khung này bao gồm xương mũi ở chính giữa, mỏm trán của xương hàm trên ở hai bên và mỏm mũi của xương trán ở phía trên cùng, nơi mũi tiếp giáp với trán. Các xương lệ, sàng, lá mía và gò má không tham gia trực tiếp vào việc hình thành khung xương của mũi ngoài.
+Câu 2. Trụ giữa của sụn cánh mũi lớn cùng với trụ giữa đối bên tạo nên cấu trúc nào?
+A. Cánh mũi
+B. Sống mũi
+C. Trụ mũi 
+D. Đỉnh mũi
+Đáp án: C
+Giải thích: Sụn cánh mũi lớn có hình dạng cong, bao gồm một trụ bên và một trụ giữa. Trụ giữa nằm ở phía trước sụn vách mũi và áp vào trụ giữa của bên đối diện. Sự hợp nhất của hai trụ giữa này tạo thành trụ mũi, là cấu trúc ngăn cách hai lỗ mũi trước.
+Câu 3. Cấu trúc nào sau đây KHÔNG thuộc khung sụn của mũi ngoài (không kể sụn vách mũi)?
+A. Sụn mũi bên
+B. Sụn cánh mũi lớn
+C. Sụn cánh mũi nhỏ
+D. Xương lá mía
+Đáp án: D
+Giải thích: Khung sụn của mũi ngoài, ngoài sụn vách mũi, bao gồm các cặp sụn chính là sụn mũi bên, sụn cánh mũi lớn, và các sụn cánh mũi nhỏ phụ. Xương lá mía là một xương của vách mũi xương, nằm ở sâu bên trong ổ mũi và không thuộc cấu trúc sụn của mũi ngoài.
+Câu 4. Da ở vùng đỉnh và cánh mũi có đặc điểm gì so với các vùng khác của mũi ngoài?
+A. Mỏng hơn và có ít tuyến bã.
+B. Dày hơn, dính chặt hơn và có nhiều tuyến bã lớn.
+C. Mỏng hơn, kết nối lỏng lẻo và không có tuyến bã.
+D. Dày hơn nhưng kết nối lỏng lẻo và có nhiều tuyến mồ hôi.
+Đáp án: B
+Giải thích: Da che phủ mũi ngoài có sự khác biệt theo vùng. Da ở phần trên (sống mũi) thì mỏng và lỏng lẻo. Ngược lại, da ở vùng đỉnh và cánh mũi thì dày hơn, dính chặt vào các cấu trúc bên dưới và chứa rất nhiều tuyến bã lớn, các lỗ của tuyến này thường có thể nhìn thấy rõ.
+Câu 5. Động mạch nào sau đây cấp máu chính cho cánh mũi và phần dưới của vách mũi?
+A. Nhánh lưng mũi của động mạch mắt.
+B. Nhánh dưới ổ mắt của động mạch hàm trên.
+C. Nhánh mũi và nhánh vách của động mạch mặt.
+D. Động mạch thái dương nông.
+Đáp án: C
+Giải thích: Cánh mũi và phần dưới của vách mũi được cấp máu bởi các nhánh tận của động mạch mặt, cụ thể là nhánh mũi và nhánh vách (còn gọi là nhánh môi trên). Nhánh lưng mũi của động mạch mắt và nhánh dưới ổ mắt của động mạch hàm trên chủ yếu cấp máu cho mặt ngoài và sống mũi.
+Câu 6. Thần kinh nào chi phối vận động cho các cơ của mũi ngoài (cơ mũi, cơ nở mũi)?
+A. Nhánh mũi ngoài của thần kinh mũi mi.
+B. Nhánh má của thần kinh mặt (VII).
+C. Nhánh mũi của thần kinh dưới ổ mắt.
+D. Thần kinh trên ròng rọc.
+Đáp án: B
+Giải thích: Các cơ của mũi ngoài là các cơ bám da mặt, do đó chúng được chi phối vận động bởi các nhánh của thần kinh mặt (thần kinh sọ VII). Cụ thể, các nhánh má của thần kinh mặt chịu trách nhiệm cho hoạt động của các cơ này. Các thần kinh còn lại trong các lựa chọn khác là các nhánh cảm giác của thần kinh sinh ba (V).
+Câu 7. Bạch huyết từ gốc mũi được dẫn lưu chủ yếu về nhóm hạch nào?
+A. Hạch dưới hàm.
+B. Hạch dưới cằm.
+C. Hạch mang tai nông.
+D. Hạch cổ sâu trên.
+Đáp án: C
+Giải thích: Hệ thống bạch huyết của mũi ngoài có sự phân chia theo vùng. Phần lớn bạch huyết từ mũi được dẫn lưu về hạch dưới hàm. Tuy nhiên, vùng gốc mũi (phần mũi tiếp giáp trán) có đường dẫn lưu riêng biệt về các hạch mang tai nông.
+Câu 8. Một bệnh nhân bị chấn thương trực diện vào phần thấp của mũi, gây biến dạng đỉnh mũi và trụ mũi. Cấu trúc sụn nào có khả năng bị tổn thương cao nhất?
+A. Sụn mũi bên.
+B. Sụn vách mũi.
+C. Sụn cánh mũi lớn.
+D. Mỏm trán của xương hàm trên.
+Đáp án: C
+Giải thích: Đỉnh mũi và trụ mũi được hình thành và nâng đỡ chủ yếu bởi sụn cánh mũi lớn. Chấn thương vào vùng này sẽ tác động trực tiếp lên cấu trúc này, gây gãy, di lệch hoặc biến dạng. Sụn mũi bên nằm ở cao hơn, trong khi sụn vách mũi nằm ở đường giữa và sâu hơn. Mỏm trán của xương hàm trên là cấu trúc xương, nằm ở phần trên và bên của mũi.
+Câu 9. Cảm giác da cho vùng đỉnh mũi được chi phối bởi nhánh nào của thần kinh sinh ba (V)?
+A. Nhánh mũi của thần kinh dưới ổ mắt (từ V2).
+B. Nhánh mũi ngoài của thần kinh mũi mi (từ V1).
+C. Nhánh dưới ròng rọc (từ V1).
+D. Nhánh gò má-thái dương (từ V2).
+Đáp án: B
+Giải thích: Da của mũi ngoài nhận cảm giác từ cả hai nhánh V1 và V2 của thần kinh sinh ba. Cụ thể, da vùng sống mũi đến đỉnh mũi được chi phối bởi nhánh mũi ngoài, là nhánh tận của thần kinh sàng trước (thuộc thần kinh mũi mi, nhánh của V1). Da vùng cánh mũi và tiền đình được chi phối bởi nhánh mũi của thần kinh dưới ổ mắt (từ V2).
+Câu 10. "Van mũi" hay thềm mũi là ranh giới giải phẫu giữa hai vùng nào?
+A. Da của tiền đình mũi và niêm mạc hô hấp của ổ mũi.
+B. Niêm mạc hô hấp và niêm mạc khứu giác.
+C. Ổ mũi và tỵ hầu.
+D. Mũi ngoài và ổ mũi.
+Đáp án: A
+Giải thích: Tiền đình mũi là phần đầu tiên, hơi phình rộng của ổ mũi, được lót bởi da. Sâu hơn bên trong là ổ mũi chính thức, được lót bởi niêm mạc. Ranh giới giữa hai vùng này là một gờ cong gọi là thềm mũi hay van mũi, nơi da chuyển tiếp thành niêm mạc. Đây cũng là nơi hẹp nhất của đường thở qua mũi và có ý nghĩa quan trọng về chức năng hô hấp.
+Câu 11. Trụ bên của sụn cánh mũi lớn được nối với bờ dưới của sụn mũi bên bởi cấu trúc gì?
+A. Khớp hoạt dịch.
+B. Mô sợi.
+C. Đường khớp sụn.
+D. Dây chằng.
+Đáp án: B
+Giải thích: Các sụn của mũi ngoài không liên kết với nhau bằng các khớp chính thức. Trụ bên của sụn cánh mũi lớn được nối với bờ dưới của sụn mũi bên thông qua mô sợi liên kết, cho phép một mức độ linh hoạt nhất định ở phần dưới của mũi.
+Câu 12. Tĩnh mạch từ mũi ngoài dẫn lưu về đâu và có ý nghĩa lâm sàng gì?
+A. Dẫn lưu về tĩnh mạch cảnh ngoài; không có ý nghĩa lâm sàng đặc biệt.
+B. Dẫn lưu về tĩnh mạch mặt và tĩnh mạch mắt; có ý nghĩa vì sự tiếp nối với xoang hang.
+C. Dẫn lưu về đám rối tĩnh mạch chân bướm; có ý nghĩa trong chảy máu cam.
+D. Dẫn lưu về tĩnh mạch lưỡi; có ý nghĩa trong nhiễm trùng vùng miệng.
+Đáp án: B
+Giải thích: Máu tĩnh mạch từ mũi ngoài dẫn lưu chủ yếu về tĩnh mạch mặt và tĩnh mạch mắt. Sự tiếp nối của các tĩnh mạch này, đặc biệt là tĩnh mạch mắt, với xoang hang trong sọ tạo ra một con đường tiềm tàng cho nhiễm trùng từ vùng "tam giác nguy hiểm" của mặt (bao gồm mũi và môi trên) lan vào nội sọ, gây huyết khối xoang hang.
+Câu 13. Bờ sau trên của sụn mũi bên được gắn vào cấu trúc nào?
+A. Xương mũi và mỏm trán của xương hàm trên.
+B. Sụn vách mũi và xương lá mía.
+C. Sụn cánh mũi lớn và sụn cánh mũi nhỏ.
+D. Xương lệ và xương sàng.
+Đáp án: A
+Giải thích: Sụn mũi bên có hình tam giác. Bờ trước của nó liên tiếp với sụn vách mũi, bờ dưới nối với sụn cánh mũi lớn qua mô sợi, và bờ sau trên của nó gắn chặt vào bờ dưới của xương mũi và mỏm trán của xương hàm trên. Sự gắn kết này tạo ra sự chuyển tiếp từ phần xương cứng sang phần sụn di động của mũi.
+Câu 14. Cấu trúc nào hình thành nên phần bên của cánh mũi, nằm ngoài trụ bên của sụn cánh mũi lớn?
+A. Cơ mũi.
+B. Sụn cánh mũi phụ.
+C. Mô xơ-mỡ được da phủ.
+D. Mỏm trán của xương hàm trên.
+Đáp án: C
+Giải thích: Trụ bên của sụn cánh mũi lớn không kéo dài ra đến hết bờ tự do của cánh mũi. Phần bên ngoài cùng của cánh mũi không được nâng đỡ bởi sụn mà được cấu tạo bởi mô xơ-mỡ, được bao phủ bởi da. Điều này tạo nên sự mềm mại và linh hoạt cho cánh mũi.
+Câu 15. Một bệnh nhân bị gãy xương chính mũi. Cấu trúc nào sau đây bị tổn thương?
+A. Phần trên, cứng của sống mũi.
+B. Phần dưới, di động của sống mũi.
+C. Đỉnh mũi.
+D. Cánh mũi.
+Đáp án: A
+Giải thích: Xương mũi là hai xương nhỏ hình chữ nhật tạo nên phần trên, cứng của sống mũi (cầu mũi). Gãy xương chính mũi là một chấn thương phổ biến, ảnh hưởng đến phần khung xương này. Các phần còn lại (phần dưới sống mũi, đỉnh mũi, cánh mũi) được cấu tạo chủ yếu bởi sụn, nên ít bị "gãy" theo kiểu của xương mà thường bị di lệch hoặc rách.
+Câu 16. Động tác hạ vách mũi xuống dưới được thực hiện bởi cơ nào?
+A. Cơ mũi (phần ngang).
+B. Cơ nâng môi trên và cánh mũi.
+C. Cơ hạ vách mũi.
+D. Cơ mảnh khảnh.
+Đáp án: C
+Giải thích: Cơ hạ vách mũi là một cơ nhỏ nằm giữa vách mũi và môi trên. Khi co, nó kéo vách mũi và phần trên của môi trên xuống dưới. Đây là một trong các cơ của mũi ngoài, góp phần vào biểu cảm của khuôn mặt.
+Câu 17. Tại đỉnh mũi, có thể sờ thấy một khuyết giữa các vòm của hai sụn cánh mũi lớn. Khuyết này ngăn cách hai cấu trúc nào?
+A. Hai trụ bên của sụn cánh mũi lớn.
+B. Trụ giữa và trụ bên của cùng một sụn cánh mũi lớn.
+C. Hai trụ giữa của hai sụn cánh mũi lớn.
+D. Góc gấp giữa trụ giữa và trụ bên của mỗi sụn cánh mũi lớn.
+Đáp án: D
+Giải thích: Mỗi sụn cánh mũi lớn gấp lại tạo thành một vòm ở đỉnh mũi, là nơi chuyển tiếp giữa trụ giữa và trụ bên. Khuyết có thể sờ thấy ở đỉnh mũi chính là khoảng trống nhỏ nằm giữa hai vòm của hai sụn cánh mũi lớn hai bên.
+Câu 18. Sự tiếp nối tĩnh mạch của mũi ngoài có ý nghĩa lâm sàng vì nó có thể dẫn đến nhiễm trùng lan vào cấu trúc nào sau đây?
+A. Trung thất.
+B. Xoang dọc trên.
+C. Xoang hang.
+D. Hố dưới thái dương.
+Đáp án: C
+Giải thích: Các tĩnh mạch của mũi ngoài (thuộc tĩnh mạch mặt và mắt) có các đường nối thông không có van với xoang hang, một xoang tĩnh mạch lớn nằm ở nền sọ. Do đó, nhiễm trùng da ở vùng mũi (như nhọt) có thể lan truyền ngược dòng theo đường tĩnh mạch vào xoang hang, gây ra một tình trạng nguy hiểm đến tính mạng là huyết khối nhiễm trùng xoang hang.
+Câu 19. Khung xương và sụn của mũi ngoài được phủ ở mặt trong bởi cấu trúc gì?
+A. Da.
+B. Màng xương.
+C. Niêm mạc.
+D. Mạc.
+Đáp án: C
+Giải thích: Mũi ngoài có cấu trúc nhiều lớp. Mặt ngoài cùng được phủ bởi da. Bên dưới là khung xương-sụn. Mặt trong cùng, tức là bề mặt của tiền đình mũi, được lót bởi niêm mạc (ban đầu là da biến đổi, sau đó là niêm mạc hô hấp).
+Câu 20. Bệnh nhân bị liệt dây thần kinh mặt (VII) bên phải. Khi khám, có thể quan sát thấy dấu hiệu nào sau đây ở mũi?
+A. Mất cảm giác da vùng đỉnh mũi phải.
+B. Chảy máu cam từ mũi phải.
+C. Bất động hoặc giảm cử động của cánh mũi phải khi hít thở mạnh.
+D. Sụp cánh mũi phải ngay cả khi thở bình thường.
+Đáp án: C
+Giải thích: Thần kinh mặt (VII) chi phối vận động cho các cơ bám da mặt, bao gồm các cơ mũi như cơ nở mũi và cơ mũi (phần cánh) có chức năng làm phồng cánh mũi khi hít vào. Khi liệt thần kinh VII, các cơ này sẽ yếu hoặc liệt, dẫn đến việc cánh mũi bên bị liệt không thể nở ra khi hít thở mạnh, gây ra cảm giác ngạt mũi chức năng. Mất cảm giác là triệu chứng của tổn thương thần kinh V.
+Mục 1.2: Ổ Mũi - Các Thành, Xoăn Mũi và Ngách Mũi 
+Câu 21. Trần của ổ mũi được tạo nên bởi ba xương theo thứ tự từ trước ra sau là:
+A. Xương mũi, xương trán, xương bướm.
+B. Xương mũi, mảnh sàng của xương sàng, thân xương bướm.
+C. Xương hàm trên, xương khẩu cái, xương lá mía.
+D. Xương lệ, xương sàng, xương bướm.
+Đáp án: B
+Giải thích: Trần ổ mũi có hình dạng cong, dốc ở hai đầu và nằm ngang ở giữa. Từ trước ra sau, nó được tạo nên bởi: (1) xương mũi và gai mũi xương trán (phần dốc trước); (2) mảnh sàng của xương sàng (phần ngang, có các lỗ cho thần kinh khứu đi qua); và (3) mặt trước dưới của thân xương bướm (phần dốc sau).
+Câu 22. Sàn của ổ mũi được tạo nên bởi cấu trúc nào?
+A. Khẩu cái mềm.
+B. Xương lá mía.
+C. Khẩu cái cứng (mỏm khẩu cái xương hàm trên và mảnh ngang xương khẩu cái).
+D. Mỏm huyệt răng của xương hàm trên.
+Đáp án: C
+Giải thích: Sàn của ổ mũi cũng chính là trần của ổ miệng. Nó được hình thành bởi khẩu cái cứng. Khẩu cái cứng bao gồm hai phần: mỏm khẩu cái của xương hàm trên ở 2/3 trước và mảnh ngang của xương khẩu cái ở 1/3 sau.
+Câu 23. Vách mũi được tạo nên bởi ba thành phần chính là:
+A. Xương lá mía, mảnh thẳng xương sàng, và sụn vách mũi.
+B. Xương lá mía, xương khẩu cái, và sụn cánh mũi lớn.
+C. Mảnh thẳng xương sàng, xương mũi, và sụn mũi bên.
+D. Xương lá mía, xương sàng, và xương hàm trên.
+Đáp án: A
+Giải thích: Vách mũi là một vách ngăn dọc chia ổ mũi thành hai nửa. Phần sau trên của vách được tạo bởi mảnh thẳng đứng của xương sàng. Phần sau dưới được tạo bởi xương lá mía. Phần trước được tạo bởi sụn vách mũi (sụn tứ giác).
+Câu 24. Xoăn mũi nào sau đây là một xương độc lập, không phải là một phần của xương khác?
+A. Xoăn mũi trên.
+B. Xoăn mũi giữa.
+C. Xoăn mũi dưới.
+D. Xoăn mũi trên cùng.
+Đáp án: C
+Giải thích: Các xoăn mũi trên và giữa là các mỏm xương thuộc mê đạo sàng của xương sàng. Ngược lại, xoăn mũi dưới là một xương riêng biệt, tiếp khớp với xương hàm trên và xương khẩu cái ở thành ngoài ổ mũi.
+Câu 25. Ống lệ mũi, dẫn nước mắt từ túi lệ xuống mũi, đổ vào đâu?
+A. Ngách mũi trên.
+B. Ngách mũi giữa.
+C. Ngách mũi dưới.
+D. Tiền đình mũi.
+Đáp án: C
+Giải thích: Mỗi xoăn mũi che phủ một ngách mũi tương ứng. Ngách mũi dưới là khoang nằm dưới xoăn mũi dưới. Đây là nơi lỗ dưới của ống lệ mũi đổ vào, thường ở vị trí nối 1/3 trước và 2/3 sau của ngách.
+Câu 26. Phức hợp lỗ ngách là một vùng chức năng quan trọng ở ngách mũi giữa, là đường dẫn lưu chung của các xoang nào?
+A. Xoang trán, xoang sàng sau, và xoang bướm.
+B. Xoang hàm trên, xoang sàng sau, và xoang bướm.
+C. Xoang trán, xoang hàm trên, và các xoang sàng trước.
+D. Xoang sàng trước, xoang sàng sau, và xoang hàm trên.
+Đáp án: C
+Giải thích: Phức hợp lỗ ngách là một khu vực giải phẫu hẹp và phức tạp ở ngách mũi giữa, bao gồm các cấu trúc như mỏm móc, bọt sàng, và khe bán nguyệt. Đây là "vùng tiền xoang" hay đường dẫn lưu chung cho nhóm xoang trước, bao gồm xoang trán, xoang hàm trên và các xoang sàng trước (và cả sàng giữa). Tắc nghẽn ở vùng này là nguyên nhân chính gây viêm các xoang này.
+Câu 27. Lỗ thông của xoang bướm đổ vào đâu?
+A. Ngách mũi trên.
+B. Ngách mũi giữa, phía sau bọt sàng.
+C. Ngách bướm - sàng.
+D. Phễu sàng.
+Đáp án: C
+Giải thích: Xoang bướm nằm ở sâu nhất và cao nhất trong các xoang. Lỗ thông của nó nằm ở thành trước xoang và đổ vào ngách bướm-sàng, là một khoang nhỏ nằm ở phía trên xoăn mũi trên, giữa xoăn này và mặt trước thân xương bướm.
+Câu 28. Cấu trúc nào sau đây tạo nên bọt sàng ở thành ngoài ngách mũi giữa?
+A. Sự bành trướng của các xoang sàng trước.
+B. Sự bành trướng của các xoang sàng giữa.
+C. Mỏm móc của xương sàng.
+D. Đầu trước của xoăn mũi giữa.
+Đáp án: B
+Giải thích: Bọt sàng là một vùng lồi tròn trên thành ngoài của ngách mũi giữa, có thể thấy rõ khi cắt bỏ xoăn mũi giữa. Sự lồi lên này được tạo ra bởi sự phình to của các xoang sàng giữa nằm ngay bên trong. Lỗ thông của các xoang sàng giữa thường mở ra ngay trên hoặc gần bọt sàng.
+Câu 29. Khe bán nguyệt là một khe hình cung ở ngách mũi giữa, nằm giữa hai cấu trúc nào?
+A. Bọt sàng và xoăn mũi giữa.
+B. Bờ dưới của bọt sàng và mỏm móc.
+C. Mỏm móc và xoăn mũi dưới.
+D. Đê mũi và bọt sàng.
+Đáp án: B
+Giải thích: Khe bán nguyệt là một khe cong quan trọng, nằm ở bên dưới và trước bọt sàng. Bờ trên của khe là bọt sàng, và bờ dưới của khe được giới hạn bởi bờ tự do của mỏm móc. Khe này dẫn vào phễu sàng, nơi các xoang trán, hàm trên và sàng trước đổ vào.
+Câu 30. Lỗ thông tự nhiên của xoang hàm trên có vị trí như thế nào, ảnh hưởng đến sự dẫn lưu của xoang?
+A. Nằm ở sàn xoang, thuận lợi cho dẫn lưu theo trọng lực.
+B. Nằm ở thành trước xoang, dễ bị tắc do chấn thương.
+C. Nằm ở gần trần xoang, không thuận lợi cho sự dẫn lưu dịch.
+D. Nằm ở thành sau xoang, khó tiếp cận khi nội soi.
+Đáp án: C
+Giải thích: Một đặc điểm giải phẫu quan trọng của xoang hàm trên là lỗ thông tự nhiên của nó nằm rất cao trên thành trong (nền xoang), gần với trần xoang (sàn ổ mắt). Vị trí này không thuận lợi cho việc dẫn lưu dịch theo trọng lực, khiến xoang phải phụ thuộc hoàn toàn vào hệ thống lông chuyển để đẩy dịch nhầy lên trên và ra ngoài. Đây là một yếu tố góp phần làm cho xoang hàm trên dễ bị ứ đọng dịch và viêm nhiễm.
+Câu 31. Lệch vách mũi thường xảy ra nhất ở phần nào của vách mũi?
+A. Phần sụn vách mũi.
+B. Xương lá mía.
+C. Mảnh thẳng đứng của xương sàng.
+D. Chỗ nối giữa xương lá mía và mảnh thẳng xương sàng.
+Đáp án: C
+Giải thích: "Lệch vách mũi, nếu có, hay xảy ra với mảnh thẳng đứng của xương sàng". Mặc dù lệch có thể xảy ra ở bất kỳ phần nào, nhưng mảnh thẳng xương sàng là vị trí thường gặp, có thể do sự phát triển không đồng đều giữa các thành phần của vách mũi hoặc do chấn thương.
+Câu 32. Một biến thể giải phẫu trong đó xoăn mũi giữa có một hốc khí bên trong được gọi là gì?
+A. Concha bullosa.
+B. Bọt sàng phì đại.
+C. Xoăn mũi giữa cong nghịch lý.
+D. Mỏm móc khí hóa.
+Đáp án: A
+Giải thích: Concha bullosa (xoăn mũi giữa phồng to) là một biến thể giải phẫu phổ biến, trong đó xoăn mũi giữa bị khí hóa, tức là có một xoang khí (một tế bào sàng lạc chỗ) phát triển bên trong nó. Một concha bullosa lớn có thể làm hẹp ngách mũi giữa và phức hợp lỗ ngách, gây cản trở dẫn lưu xoang và là một yếu tố nguy cơ của viêm mũi xoang.
+Câu 33. Lỗ bướm khẩu cái, nơi đi qua của động mạch và thần kinh bướm khẩu cái, nằm ở đâu?
+A. Phía sau ngách mũi trên.
+B. Phía sau ngách mũi giữa.
+C. Phía sau ngách mũi dưới.
+D. Trong ngách bướm-sàng.
+Đáp án: B
+Giải thích: Lỗ bướm khẩu cái là một lỗ quan trọng nối hố chân bướm khẩu cái với ổ mũi. Nó nằm ở thành ngoài ổ mũi, ngay phía sau đầu sau của xoăn mũi giữa. Do đó, có thể tiếp cận lỗ này qua ngách mũi giữa. Đây là đường vào của động mạch bướm khẩu cái (động mạch chính cho mũi) và các thần kinh cảm giác quan trọng.
+Câu 34. Các xoang sàng sau đổ vào đâu?
+A. Ngách mũi trên.
+B. Ngách mũi giữa.
+C. Ngách mũi dưới.
+D. Ngách bướm-sàng.
+Đáp án: A
+Giải thích: Các xoang sàng được chia thành nhóm trước và nhóm sau dựa trên vị trí lỗ đổ. Nhóm xoang sàng trước (và giữa) đổ vào ngách mũi giữa. Nhóm xoang sàng sau đổ vào ngách mũi trên, thường qua một hoặc nhiều lỗ ở phần trước của ngách này.
+Câu 35. Phẫu thuật vào tuyến yên qua đường mũi (phẫu thuật xuyên xoang bướm) phải đi qua cấu trúc nào của trần ổ mũi?
+A. Mảnh sàng của xương sàng.
+B. Xương mũi.
+C. Thân xương bướm.
+D. Xương trán.
+Đáp án: C
+Giải thích: Tuyến yên nằm trong hố yên của thân xương bướm. Trần ổ mũi ở phía sau được tạo bởi mặt trước của thân xương bướm, nơi có xoang bướm. Phẫu thuật viên sẽ đi qua ổ mũi, mở thành trước xoang bướm, đi xuyên qua xoang bướm và sau đó mở sàn hố yên để tiếp cận tuyến yên. Do đó, phẫu thuật này đi qua thân xương bướm.
+Câu 36. Tình trạng "quá sản bù" của xoăn mũi dưới thường xảy ra để đáp ứng với tình trạng nào của vách mũi?
+A. Vách mũi dày lên.
+B. Vách mũi có gai.
+C. Lõm bẩm sinh hoặc lệch vách mũi sang bên đối diện.
+D. Thủng vách mũi.
+Đáp án: C
+Giải thích: Khi vách mũi bị lệch hoặc lõm sang một bên, khoang mũi bên đó sẽ trở nên rộng hơn. Để điều hòa luồng không khí, xoăn mũi dưới ở bên rộng hơn có thể phì đại (quá sản bù) để chiếm lấy không gian thừa. Tình trạng này có thể gây ngạt mũi ở chính bên mũi trông có vẻ rộng rãi hơn.
+Câu 37. Lỗ mũi sau được giới hạn ở bờ trong bởi xương nào?
+A. Mảnh thẳng xương sàng.
+B. Xương lá mía.
+C. Mảnh ngang xương khẩu cái.
+D. Mỏm chân bướm.
+Đáp án: B
+Giải thích: Lỗ mũi sau là cửa ngõ thông từ ổ mũi ra tỵ hầu. Nó được giới hạn bởi 4 bờ: bờ dưới là mảnh ngang xương khẩu cái, bờ ngoài là mảnh trong mỏm chân bướm, bờ trên là thân xương bướm, và bờ trong chính là bờ sau tự do của xương lá mía, tạo thành vách ngăn giữa hai lỗ mũi sau.
+Câu 38. Niêm mạc mũi có đặc điểm dày nhất và giàu mạch máu nhất ở đâu?
+A. Trên sàn ổ mũi và các ngách.
+B. Trên các xoăn mũi và vách mũi.
+C. Ở tiền đình mũi.
+D. Ở trần ổ mũi dưới mảnh sàng.
+Đáp án: B
+Giải thích: Niêm mạc mũi có độ dày và mức độ tưới máu khác nhau. Nó rất dày và giàu mạch máu (chứa các đám rối tĩnh mạch dạng hang) trên bề mặt của các xoăn mũi (đặc biệt là xoăn dưới và giữa) và trên vách mũi đối diện. Ngược lại, niêm mạc ở các ngách và sàn ổ mũi thì mỏng hơn nhiều. Sự cương tụ của niêm mạc ở các xoăn mũi là cơ chế chính gây ngạt mũi.
+Câu 39. Vùng niêm mạc khứu giác KHÔNG che phủ cấu trúc nào sau đây?
+A. Xoăn mũi trên.
+B. Phần trên của vách mũi.
+C. Trần ổ mũi dưới mảnh sàng.
+D. Xoăn mũi dưới.
+Đáp án: D
+Giải thích: Niêm mạc khứu giác, chứa các tế bào cảm thụ mùi, chỉ khu trú ở phần cao nhất của ổ mũi. Nó che phủ xoăn mũi trên, phần vách mũi tương ứng, và vùng trần mũi ngay dưới mảnh sàng. Toàn bộ phần còn lại của ổ mũi, bao gồm xoăn mũi giữa, xoăn mũi dưới, các ngách và sàn mũi, được che phủ bởi niêm mạc hô hấp.
+Câu 40. Khi khám nội soi mũi, bác sĩ quan sát thấy mủ chảy ra từ khe giữa xoăn mũi giữa và vách mũi, sau đó chảy xuống hầu ở phía trước lỗ vòi tai. Dòng mủ này có khả năng xuất phát từ nhóm xoang nào?
+A. Nhóm xoang sau (xoang sàng sau và xoang bướm).
+B. Chỉ từ xoang bướm.
+C. Nhóm xoang trước (xoang trán, hàm trên, sàng trước).
+D. Chỉ từ xoang hàm trên.
+Đáp án: C
+Giải thích: Đường dẫn lưu của các xoang quyết định đường đi của dịch tiết bệnh lý. Dịch từ nhóm xoang trước (trán, hàm trên, sàng trước) đổ vào ngách mũi giữa. Từ đây, dịch sẽ chảy ra sau, qua khe giữa xoăn mũi giữa và vách mũi, rồi chảy xuống hầu ở vị trí trước lỗ vòi tai. Ngược lại, dịch từ nhóm xoang sau (sàng sau, bướm) đổ vào ngách trên và ngách bướm-sàng, sẽ chảy xuống hầu ở vị trí cao và sau hơn, ở trên và sau lỗ vòi tai.
+Câu 41. Cấu trúc nào trên thành ngoài ổ mũi có thể bị bẻ gãy ra ngoài (out-fracture) trong phẫu thuật để cải thiện đường thở?
+A. Mỏm móc.
+B. Bọt sàng.
+C. Các xoăn mũi (thường là xoăn mũi dưới).
+D. Xương lệ.
+Đáp án: C
+Giải thích: Trong trường hợp xoăn mũi dưới phì đại gây ngạt mũi, một trong những can thiệp phẫu thuật là "bẻ xoăn mũi". Thủ thuật này bao gồm việc dùng dụng cụ để đẩy và làm gãy nền của xoăn mũi dưới, di chuyển nó ra phía ngoài để mở rộng lòng hốc mũi và cải thiện luồng không khí. Các cấu trúc khác không phù hợp cho thủ thuật này.
+Câu 42. Một bệnh nhân bị khe hở môi-vòm miệng. Khiếm khuyết này có thể gây thông thương bất thường giữa ổ miệng và cấu trúc nào của ổ mũi?
+A. Trần ổ mũi.
+B. Thành ngoài ổ mũi.
+C. Vách mũi.
+D. Sàn ổ mũi.
+Đáp án: D
+Giải thích: Sàn của ổ mũi chính là khẩu cái cứng (vòm miệng). Khe hở vòm miệng là một dị tật bẩm sinh trong đó các phần của khẩu cái cứng không hợp nhất với nhau trên đường giữa. Điều này tạo ra một lỗ thông trực tiếp giữa ổ miệng và ổ mũi, gây ra các vấn đề về ăn uống, nói và nhiễm trùng.
+Câu 43. Đê mũi là một gờ cong ở thành ngoài ổ mũi, nằm ở vị trí nào?
+A. Phía trên xoăn mũi trên.
+B. Phía trước và trên đầu trước của xoăn mũi giữa.
+C. Phía dưới xoăn mũi dưới.
+D. Phía sau bọt sàng.
+Đáp án: B
+Giải thích: Đê mũi là một gờ xương nhỏ, di tích của một xoăn mũi ở động vật. Ở người, nó nằm ở thành ngoài ổ mũi, ngay phía trước và trên chỗ bám của đầu trước xoăn mũi giữa. Nó được xem là ranh giới trước của ngách mũi giữa và có thể liên quan đến đường dẫn lưu của xoang trán.
+Câu 44. Tiền đình mũi được lót bởi cấu trúc gì?
+A. Thượng mô trụ giả tầng có lông chuyển.
+B. Thượng mô vảy tầng không sừng hóa.
+C. Da (thượng mô vảy tầng sừng hóa) có lông và tuyến bã.
+D. Thượng mô khứu giác.
+Đáp án: C
+Giải thích: Tiền đình mũi là phần lối vào của ổ mũi, là sự tiếp nối của da mặt vào bên trong. Do đó, nó được lót bởi da, có đầy đủ các thành phần của da như thượng mô vảy tầng sừng hóa, các lông mũi (lông to) và các tuyến bã, tuyến mồ hôi. Sâu hơn bên trong, tại thềm mũi, da mới chuyển tiếp thành niêm mạc.
+Câu 45. Bệnh nhân được chẩn đoán viêm xoang sàng giữa. Lỗ thông của các xoang này thường mở vào đâu?
+A. Trên hoặc gần bọt sàng ở ngách mũi giữa.
+B. Vào phễu sàng.
+C. Vào khe bán nguyệt.
+D. Vào ngách mũi trên.
+Đáp án: A
+Giải thích: Các xoang sàng giữa (còn gọi là các xoang bọt) tạo nên cấu trúc lồi gọi là bọt sàng ở ngách mũi giữa. Lỗ thông của chúng thường mở trực tiếp ra bề mặt của ngách mũi giữa, ở trên hoặc gần đỉnh của bọt sàng.
+Câu 46. Lỗ hình quả lê là lỗ mở ra trước của cấu trúc nào?
+A. Xoang hàm trên.
+B. Ổ mũi xương.
+C. Hố chân bướm khẩu cái.
+D. Ống lệ mũi.
+Đáp án: B
+Giải thích: Trên sọ khô, lối vào của hai ổ mũi hợp nhất thành một lỗ lớn duy nhất có hình quả lê, được gọi là lỗ hình quả lê. Lỗ này được giới hạn bởi các xương mũi ở trên và xương hàm trên ở hai bên và dưới. Trên người sống, lỗ này được che phủ bởi các sụn và mô mềm của mũi ngoài.
+Câu 47. Niêm mạc mũi liên tiếp với niêm mạc của tất cả các cấu trúc sau, NGOẠI TRỪ:
+A. Tỵ hầu.
+B. Các xoang cạnh mũi.
+C. Kết mạc mắt.
+D. Ống tai ngoài.
+Đáp án: D
+Giải thích: Niêm mạc mũi là một hệ thống liên tục. Nó liên tiếp với niêm mạc tỵ hầu ở phía sau qua lỗ mũi sau. Nó liên tiếp với niêm mạc của tất cả các xoang cạnh mũi qua các lỗ thông của chúng. Nó cũng liên tiếp với kết mạc của mắt thông qua ống lệ mũi. Ống tai ngoài được lót bởi da và không thông trực tiếp với niêm mạc mũi.
+Câu 48. Trong phẫu thuật nội soi mũi xoang, việc cắt bỏ mỏm móc là một bước quan trọng để bộc lộ cấu trúc nào?
+A. Lỗ thông xoang bướm.
+B. Lỗ thông các xoang sàng sau.
+C. Lỗ thông xoang hàm trên và phễu sàng.
+D. Lỗ ống lệ mũi.
+Đáp án: C
+Giải thích: Mỏm móc là một mảnh xương mỏng hình lưỡi liềm ở ngách mũi giữa. Nó che khuất khe bán nguyệt và lỗ thông tự nhiên của xoang hàm trên. Do đó, trong phẫu thuật nội soi chức năng mũi xoang (FESS), việc cắt bỏ mỏm móc là bước đầu tiên và cần thiết để mở rộng đường dẫn lưu, tiếp cận và làm sạch xoang hàm trên và phễu sàng (nơi xoang trán và sàng trước đổ vào).
+Câu 49. Sự co và giãn của các đám rối tĩnh mạch dạng hang trong niêm mạc mũi, đặc biệt là ở các xoăn mũi, gây ra hiện tượng gì?
+A. Chu kỳ mũi.
+B. Chảy máu cam.
+C. Cảm nhận mùi.
+D. Dẫn lưu nước mắt.
+Đáp án: A
+Giải thích: Niêm mạc của các xoăn mũi (đặc biệt là xoăn dưới) chứa các đám rối tĩnh mạch lớn dạng hang. Các đám rối này luân phiên cương tụ và xẹp xuống ở hai bên mũi theo một chu kỳ kéo dài vài giờ. Hiện tượng này được gọi là chu kỳ mũi, khiến cho một bên mũi thông thoáng hơn bên còn lại tại bất kỳ thời điểm nào. Nó có vai trò điều hòa nhiệt độ, độ ẩm và làm sạch không khí hít vào.
+Câu 50. Một bệnh nhân có tình trạng "xoăn mũi giữa cong một cách nghịch lý". Dị dạng này có thể gây ra vấn đề gì?
+A. Tăng cường khả năng khứu giác.
+B. Gây hẹp ngách mũi giữa và cản trở dẫn lưu xoang.
+C. Gây hẹp ngách mũi dưới và tắc ống lệ mũi.
+D. Làm cho vách mũi bị lệch.
+Đáp án: B
+Giải thích: Bình thường, xoăn mũi giữa cong vào trong, hướng về vách mũi. Trong biến thể xoăn mũi giữa cong nghịch lý, nó lại cong ra ngoài, hướng về thành ngoài ổ mũi. Sự cong bất thường này có thể làm hẹp hoặc chèn ép vào các cấu trúc của phức hợp lỗ ngách ở ngách mũi giữa, gây cản trở sự thông khí và dẫn lưu của các xoang trước, dẫn đến viêm xoang tái phát.
+Mục 1.3: Cấp Máu và Thần Kinh Ổ Mũi 
+Câu 51. Động mạch cấp máu chính cho ổ mũi là nhánh của động mạch nào?
+A. Động mạch mắt.
+B. Động mạch mặt.
+C. Động mạch hàm trên.
+D. Động mạch hầu lên.
+Đáp án: C
+Giải thích: Mặc dù ổ mũi nhận máu từ nhiều nguồn, nhưng động mạch cấp máu chính và lớn nhất là động mạch bướm khẩu cái. Động mạch này là một trong những nhánh tận của động mạch hàm trên (thuộc hệ động mạch cảnh ngoài).
+Câu 52. Điểm mạch Kiesselbach (vùng Little) là vị trí thường gặp nhất của chảy máu cam trước, nằm ở đâu?
+A. Phần sau trên của vách mũi.
+B. Phần trước dưới của vách mũi.
+C. Sàn ổ mũi.
+D. Trên bề mặt xoăn mũi dưới.
+Đáp án: B
+Giải thích: Vùng Little, hay điểm mạch Kiesselbach, là một khu vực ở phần trước dưới của vách mũi sụn. Tại đây có sự tiếp nối phong phú của các nhánh động mạch từ cả hệ cảnh trong (qua động mạch sàng trước) và hệ cảnh ngoài (qua động mạch bướm khẩu cái, động mạch môi trên, động mạch khẩu cái lớn). Do vị trí ở phía trước và mạng lưới mạch máu dày đặc, nông, vùng này rất dễ bị tổn thương và là nguyên nhân của hơn 90% các trường hợp chảy máu cam.
+Câu 53. Động mạch sàng trước và động mạch sàng sau là các nhánh của động mạch nào?
+A. Động mạch hàm trên.
+B. Động mạch mặt.
+C. Động mạch mắt.
+D. Động mạch thái dương nông.
+Đáp án: C
+Giải thích: Động mạch sàng trước và sàng sau cung cấp máu cho phần trên của ổ mũi. Cả hai đều là nhánh của động mạch mắt, mà động mạch mắt lại là nhánh của động mạch cảnh trong. Điều này cho thấy ổ mũi có nguồn cấp máu kép từ cả hệ cảnh trong và cảnh ngoài.
+Câu 54. Một bệnh nhân bị chảy máu cam sau nặng, không kiểm soát được bằng nhét bấc mũi trước. Động mạch nào có khả năng là nguồn chảy máu chính?
+A. Động mạch sàng trước.
+B. Động mạch sàng sau.
+C. Động mạch bướm khẩu cái.
+D. Nhánh vách của động mạch môi trên.
+Đáp án: C
+Giải thích: Chảy máu cam sau thường bắt nguồn từ các nhánh của động mạch bướm khẩu cái (ví dụ đám rối Woodruff). Động mạch này có khẩu kính lớn hơn và nằm sâu ở phía sau ổ mũi, do đó chảy máu thường ồ ạt và khó kiểm soát bằng các biện pháp thông thường như ép cánh mũi hay nhét bấc mũi trước. Việc xử trí thường đòi hỏi nhét bấc mũi sau hoặc can thiệp thắt/tắc mạch bướm khẩu cái.
+Câu 55. Thần kinh nào sau đây chi phối cảm giác cho phần lớn (3/4 sau) của thành ngoài và vách mũi?
+A. Các nhánh của thần kinh mắt (V1).
+B. Các nhánh của thần kinh hàm trên (V2).
+C. Các nhánh của thần kinh hàm dưới (V3).
+D. Các nhánh của thần kinh mặt (VII).
+Đáp án: B
+Giải thích: Phần lớn niêm mạc mũi (3/4 sau) được chi phối cảm giác bởi các nhánh của thần kinh hàm trên (V2) thông qua hạch chân bướm khẩu cái. Các nhánh này bao gồm các thần kinh mũi ngoài sau trên, mũi ngoài sau dưới và thần kinh mũi khẩu cái (cho vách mũi).
+Câu 56. Thần kinh mũi khẩu cái đi qua cấu trúc nào để từ ổ mũi xuống vòm miệng?
+A. Lỗ bướm khẩu cái.
+B. Lỗ tròn.
+C. Ống răng cửa.
+D. Lỗ khẩu cái lớn.
+Đáp án: C
+Giải thích: Thần kinh mũi khẩu cái sau khi chi phối cho phần sau dưới của vách mũi sẽ đi xuống sàn mũi và chui qua ống răng cửa (nằm ngay sau răng cửa giữa) để ra vòm miệng, chi phối cảm giác cho niêm mạc vùng khẩu cái cứng phía trước.
+Câu 57. Cảm giác đặc biệt về mùi (khứu giác) được thu nhận bởi các sợi của thần kinh nào?
+A. Thần kinh sinh ba (V).
+B. Thần kinh mặt (VII).
+C. Thần kinh khứu giác (I).
+D. Thần kinh lưỡi hầu (IX).
+Đáp án: C
+Giải thích: Thần kinh khứu giác (thần kinh sọ I) là thần kinh chuyên biệt cho chức năng ngửi. Các sợi trục của các nơron cảm thụ khứu giác nằm ở niêm mạc khứu giác vùng nóc mũi tập hợp lại thành khoảng 20 bó nhỏ, xuyên qua các lỗ trên mảnh sàng của xương sàng để đi vào hành khứu trong sọ.
+Câu 58. Các sợi đối giao cảm sau hạch, có chức năng vận tiết cho các tuyến nhầy trong mũi, xuất phát từ đâu?
+A. Hạch mi.
+B. Hạch dưới hàm.
+C. Hạch chân bướm khẩu cái.
+D. Hạch tai.
+Đáp án: C
+Giải thích: Các sợi đối giao cảm trước hạch đi theo thần kinh mặt (nhánh thần kinh đá lớn) đến hạch chân bướm khẩu cái và synapse tại đây. Các sợi sau hạch sau đó đi theo các nhánh của thần kinh hàm trên (V2) để phân bố đến các tuyến niêm dịch của niêm mạc mũi, vòm miệng và các xoang, gây tăng tiết dịch.
+Câu 59. Để thực hiện sinh thiết ở phần trước trên của vách mũi, cần gây tê nhánh thần kinh nào?
+A. Thần kinh mũi khẩu cái.
+B. Thần kinh mũi ngoài sau trên.
+C. Nhánh mũi giữa của thần kinh sàng trước.
+D. Nhánh mũi của thần kinh dưới ổ mắt.
+Đáp án: C
+Giải thích: Phần trước trên của vách mũi được chi phối cảm giác bởi nhánh mũi giữa của thần kinh sàng trước (nhánh của thần kinh mũi mi, thuộc V1). Do đó, để làm thủ thuật ở vùng này, cần phong bế nhánh thần kinh này, thường bằng cách đặt một miếng gạc tẩm thuốc tê vào vùng cao và trước của ổ mũi.
+Câu 60. Tĩnh mạch từ phần sau của ổ mũi chủ yếu đổ về đâu?
+A. Tĩnh mạch mắt.
+B. Tĩnh mạch mặt.
+C. Đám rối tĩnh mạch chân bướm.
+D. Xoang dọc trên.
+Đáp án: C
+Giải thích: Các tĩnh mạch từ phần sau của ổ mũi thường đi cùng động mạch bướm khẩu cái, đi ra sau qua lỗ bướm khẩu cái và đổ vào đám rối tĩnh mạch chân bướm nằm trong hố dưới thái dương.
+Câu 61. Động mạch khẩu cái lớn, sau khi đi qua lỗ khẩu cái lớn, có một nhánh đi lên qua ống răng cửa để tham gia vào điểm mạch Kiesselbach. Động mạch khẩu cái lớn là nhánh của động mạch nào?
+A. Động mạch mặt.
+B. Động mạch lưỡi.
+C. Động mạch hàm trên.
+D. Động mạch hầu lên.
+Đáp án: C
+Giải thích: Động mạch khẩu cái lớn là một nhánh của động mạch khẩu cái xuống, mà động mạch khẩu cái xuống lại là một nhánh của động mạch hàm trên. Nó cấp máu chính cho khẩu cái cứng và có một nhánh nhỏ góp phần vào mạng lưới mạch máu ở vách mũi trước.
+Câu 62. Các sợi giao cảm sau hạch đến mũi có chức năng gì?
+A. Vận tiết cho tuyến nhầy.
+B. Gây co mạch.
+C. Gây giãn mạch.
+D. Cảm giác đau.
+Đáp án: B
+Giải thích: Các sợi giao cảm sau hạch (xuất phát từ hạch giao cảm cổ trên) đi theo đường các mạch máu đến mũi. Chúng chi phối cho lớp cơ trơn của thành động mạch, gây co mạch. Tác dụng này làm giảm lưu lượng máu đến niêm mạc, làm xẹp các đám rối tĩnh mạch và giảm sưng nề, gây thông mũi. Đây là cơ chế tác dụng của các thuốc co mạch dùng để trị ngạt mũi.
+Câu 63. Thần kinh sàng trước, sau khi đi vào ổ mũi, chạy trong một rãnh ở mặt trong của xương nào?
+A. Xương sàng.
+B. Xương trán.
+C. Xương mũi.
+D. Xương hàm trên.
+Đáp án: C
+Giải thích: Thần kinh sàng trước, sau khi chui qua một lỗ ở phần trước mảnh sàng, sẽ đi vào trần ổ mũi và chạy ra trước trong một rãnh ở mặt trong của xương mũi. Sau đó, nó chui ra giữa bờ dưới xương mũi và sụn mũi bên để trở thành thần kinh mũi ngoài, chi phối da đỉnh mũi.
+Câu 64. Cảm giác cho da vùng cánh mũi và tiền đình mũi được chi phối bởi nhánh nào?
+A. Nhánh mũi của thần kinh dưới ổ mắt.
+B. Thần kinh mũi ngoài.
+C. Thần kinh dưới ròng rọc.
+D. Thần kinh sàng sau.
+Đáp án: A
+Giải thích: Thần kinh dưới ổ mắt (nhánh của V2) sau khi chui ra ở lỗ dưới ổ mắt sẽ cho các nhánh chi phối da vùng má, môi trên và cánh mũi. Nhánh mũi của nó chuyên trách cho vùng da cánh mũi và da lót tiền đình mũi.
+Câu 65. Một tĩnh mạch từ ổ mũi có thể đi qua lỗ manh khi lỗ này mở thông để đổ vào đâu?
+A. Xoang hang.
+B. Xoang sigma.
+C. Xoang dọc trên.
+D. Xoang ngang.
+Đáp án: C
+Giải thích: Lỗ manh là một lỗ nhỏ ở nền sọ trước, ngay trước mào gà của xương sàng. Thường thì lỗ này bị bịt kín ở người lớn. Tuy nhiên, khi nó còn thông, nó cho phép một tĩnh mạch nối từ niêm mạc mũi với xoang dọc trên, tạo ra một đường lây nhiễm tiềm tàng khác vào nội sọ.
+Câu 66. Nhánh hầu của động mạch hàm trên cấp máu cho xoang nào?
+A. Xoang trán.
+B. Xoang sàng.
+C. Xoang hàm trên.
+D. Xoang bướm.
+Đáp án: D
+Giải thích: Nhánh hầu của động mạch hàm trên là một nhánh nhỏ đi qua ống khẩu cái - mỏm bọc để cấp máu cho vùng nóc hầu và một phần cho xoang bướm.
+Câu 67. Một bệnh nhân bị gãy xương mặt kiểu Le Fort II. Tổn thương này có khả năng làm đứt các nhánh thần kinh nào khi nó đi qua thành của xoang hàm trên?
+A. Thần kinh sàng trước.
+B. Thần kinh dưới ổ mắt.
+C. Thần kinh mũi khẩu cái.
+D. Thần kinh thị giác.
+Đáp án: B
+Giải thích: Thần kinh dưới ổ mắt chạy trong rãnh và ống dưới ổ mắt, vốn tạo nên trần của xoang hàm trên. Đường gãy trong chấn thương Le Fort II thường đi qua sàn ổ mắt và thành trước xoang hàm trên, do đó rất dễ làm tổn thương hoặc chèn ép thần kinh dưới ổ mắt, gây tê bì vùng má, cánh mũi và môi trên cùng bên.
+Câu 68. Đám rối tĩnh mạch dạng hang dưới niêm mạc mũi đặc biệt dày đặc ở đâu?
+A. Trần và sàn ổ mũi.
+B. Phần sau của vách mũi và các xoăn mũi giữa, dưới.
+C. Tiền đình mũi.
+D. Vùng niêm mạc khứu giác.
+Đáp án: B
+Giải thích: Các đám rối tĩnh mạch dạng hang, có khả năng cương tụ và làm thay đổi thể tích niêm mạc, tập trung nhiều nhất ở phần sau của vách mũi và trên bề mặt của xoăn mũi giữa và đặc biệt là xoăn mũi dưới. Đây là những vùng có vai trò quan trọng trong việc điều hòa luồng không khí, làm ấm và làm ẩm.
+Câu 69. Thần kinh huyệt răng trên trước, ngoài việc chi phối cho các răng cửa, còn chi phối cảm giác cho vùng nào của ổ mũi?
+A. Phần sau trên của vách mũi.
+B. Phần trước dưới của vách mũi và sàn mũi.
+C. Toàn bộ thành ngoài ổ mũi.
+D. Trần ổ mũi.
+Đáp án: B
+Giải thích: Thần kinh huyệt răng trên trước là một nhánh của thần kinh dưới ổ mắt. Ngoài việc chi phối cho răng cửa và răng nanh trên, nó còn cho các nhánh mũi nhỏ để chi phối cảm giác cho phần trước nhất của sàn mũi và phần vách mũi tương ứng, gần gai mũi trước.
+Câu 70. Trong phẫu thuật thắt động mạch để kiểm soát chảy máu cam sau nặng, phẫu thuật viên thường tìm và kẹp động mạch bướm khẩu cái tại vị trí nào?
+A. Trong ống răng cửa.
+B. Tại lỗ bướm khẩu cái, tiếp cận qua xoang hàm trên hoặc qua mũi.
+C. Trong ống dưới ổ mắt.
+D. Tại lỗ sàng trước.
+Đáp án: B
+Giải thích: Động mạch bướm khẩu cái là nguồn chính gây chảy máu cam sau. Để kiểm soát, phẫu thuật viên có thể tiếp cận nó tại nơi nó đi qua lỗ bướm khẩu cái để vào ổ mũi. Có hai đường tiếp cận chính: nội soi qua mũi để tìm lỗ ở sau xoăn mũi giữa, hoặc qua xoang hàm trên (phẫu thuật Caldwell-Luc) để vào hố chân bướm khẩu cái và kẹp động mạch tại gốc.
+Câu 71. Động mạch sàng trước cấp máu cho phần nào của vách mũi?
+A. Phần sau dưới.
+B. Phần sau trên.
+C. Phần trước trên.
+D. Toàn bộ vách mũi.
+Đáp án: C
+Giải thích: Động mạch sàng trước cấp máu cho 1/4 trước trên của ổ mũi, bao gồm cả phần vách mũi và thành ngoài. Nhánh vách trước của nó là một thành phần quan trọng của điểm mạch Kiesselbach.
+Câu 72. Động mạch sàng sau cấp máu cho vùng nào của ổ mũi?
+A. Vùng trước dưới.
+B. Vùng nằm giữa địa hạt cấp máu của động mạch sàng trước và động mạch bướm khẩu cái.
+C. Toàn bộ sàn mũi.
+D. Vùng tiền đình mũi.
+Đáp án: B
+Giải thích: Động mạch sàng sau có địa hạt cấp máu nhỏ hơn, nằm ở vùng sau trên của ổ mũi, xen giữa vùng của động mạch sàng trước ở phía trước và vùng của động mạch bướm khẩu cái ở phía sau và dưới.
+Câu 73. Một số tĩnh mạch từ ổ mũi có thể đi qua mảnh sàng để tiếp nối với tĩnh mạch ở đâu?
+A. Trên mặt ổ của thùy trán đại não.
+B. Trong xoang hang.
+C. Trong đám rối chân bướm.
+D. Trong tĩnh mạch mặt.
+Đáp án: A
+Giải thích: Ngoài các đường dẫn lưu chính, có một số tĩnh mạch nhỏ đi cùng các sợi thần kinh khứu qua các lỗ của mảnh sàng để nối với các tĩnh mạch màng não mềm trên mặt dưới (mặt ổ) của thùy trán. Đây cũng là một con đường lây nhiễm tiềm tàng, mặc dù ít gặp hơn đường qua xoang hang.
+Câu 74. Thần kinh nào sau đây KHÔNG tham gia chi phối cảm giác chung cho niêm mạc ổ mũi?
+A. Thần kinh sàng trước.
+B. Thần kinh mũi khẩu cái.
+C. Thần kinh khẩu cái lớn.
+D. Thần kinh dưới cằm.
+Đáp án: D
+Giải thích: Thần kinh sàng trước (V1), thần kinh mũi khẩu cái (V2), và thần kinh khẩu cái lớn (V2, qua nhánh mũi ngoài sau dưới) đều tham gia chi phối cảm giác cho niêm mạc mũi. Thần kinh dưới cằm là một nhánh của thần kinh huyệt răng dưới (V3), chi phối cảm giác cho da cằm và môi dưới, không liên quan đến ổ mũi.
+Câu 75. Chảy máu từ điểm mạch Kiesselbach có thể được kiểm soát tạm thời hiệu quả bằng cách nào?
+A. Ngửa đầu ra sau.
+B. Ép chặt hai cánh mũi vào vách mũi trong 10-15 phút.
+C. Hỉ mũi mạnh để tống cục máu đông ra ngoài.
+D. Chườm nóng lên sống mũi.
+Đáp án: B
+Giải thích: Điểm mạch Kiesselbach nằm ở phần trước của vách mũi. Do đó, việc ép chặt hai cánh mũi vào vách mũi sẽ tạo áp lực trực tiếp lên điểm chảy máu, là biện pháp sơ cứu hiệu quả nhất cho phần lớn các trường hợp chảy máu cam trước. Ngửa đầu ra sau sẽ khiến máu chảy xuống họng, có thể gây buồn nôn hoặc hít sặc.
+Câu 76. Thần kinh nào chi phối cảm giác cho phần trước nhất của thành ngoài ổ mũi, lên đến tận lỗ xoang hàm trên?
+A. Thần kinh sàng trước.
+B. Thần kinh huyệt răng trên trước.
+C. Thần kinh mũi ngoài sau trên.
+D. Thần kinh dưới ổ mắt.
+Đáp án: B
+Giải thích: Thần kinh huyệt răng trên trước, một nhánh của thần kinh dưới ổ mắt, không chỉ chi phối răng mà còn cho các nhánh cảm giác tới phần trước của thành ngoài ổ mũi, bao gồm cả vùng niêm mạc xung quanh và bên dưới lỗ thông xoang hàm trên.
+Câu 77. Sự phân bố thần kinh tự chủ cho các tuyến niêm dịch trong mũi theo đường nào?
+A. Các sợi giao cảm đi theo thần kinh V1.
+B. Các sợi đối giao cảm đi theo các nhánh của thần kinh V2.
+C. Các sợi giao cảm đi theo thần kinh VII.
+D. Các sợi đối giao cảm đi theo thần kinh I.
+Đáp án: B
+Giải thích: Các sợi đối giao cảm sau hạch có chức năng vận tiết xuất phát từ hạch chân bướm khẩu cái. Chúng "mượn đường" của các nhánh thần kinh hàm trên (V2) như thần kinh mũi ngoài sau và thần kinh mũi khẩu cái để đi đến các tuyến trong niêm mạc mũi.
+Câu 78. Động mạch môi trên, một nhánh của động mạch mặt, cho một nhánh vách tham gia vào điểm mạch Kiesselbach. Nhánh này tiếp cận vách mũi từ hướng nào?
+A. Từ trên xuống.
+B. Từ sau ra trước.
+C. Từ dưới lên, qua nền của lỗ mũi trước.
+D. Từ thành ngoài vào.
+Đáp án: C
+Giải thích: Động mạch môi trên chạy trong môi trên. Nó cho một nhánh vách nhỏ đi lên dọc theo trụ mũi để cấp máu cho phần thấp nhất của vách mũi và tham gia vào điểm mạch Kiesselbach từ phía dưới.
+Câu 79. Một bệnh nhân bị mất khứu giác sau chấn thương đầu. Tổn thương có khả năng xảy ra ở cấu trúc nào nhất?
+A. Các sợi thần kinh khứu giác khi chúng đi qua mảnh sàng.
+B. Hạch chân bướm khẩu cái.
+C. Thần kinh sàng trước.
+D. Niêm mạc xoăn mũi dưới.
+Đáp án: A
+Giải thích: Chấn thương đầu, đặc biệt là các cú đánh vào vùng trán hoặc chẩm, có thể gây ra lực xé rách do sự dịch chuyển của não bên trong hộp sọ. Lực này có thể làm đứt các sợi thần kinh khứu giác mỏng manh khi chúng đi qua các lỗ nhỏ của mảnh sàng (một cấu trúc xương cố định), dẫn đến mất khứu giác.
+Câu 80. Sự hiện diện của các tiếp nối động-tĩnh mạch trong niêm mạc mũi có vai trò gì?
+A. Tăng cường khả năng khứu giác.
+B. Giúp điều hòa nhiệt độ và lưu lượng máu một cách nhanh chóng.
+C. Góp phần vào hệ thống miễn dịch tại chỗ.
+D. Ngăn ngừa chảy máu cam.
+Đáp án: B
+Giải thích: Các tiếp nối động-tĩnh mạch cho phép máu đi tắt từ động mạch sang tĩnh mạch mà không qua giường mao mạch. Việc đóng mở các shunt này cho phép điều chỉnh rất nhanh lưu lượng máu và nhiệt độ của niêm mạc mũi, giúp làm ấm và làm ẩm không khí hít vào một cách hiệu quả.
+Mục 1.4: Các Xoang Cạnh Mũi và Ứng Dụng Lâm Sàng 
+Câu 81. Xoang cạnh mũi nào là lớn nhất và nằm trong thân của xương hàm trên?
+A. Xoang trán.
+B. Xoang bướm.
+C. Xoang sàng.
+D. Xoang hàm trên.
+Đáp án: D
+Giải thích: Xoang hàm trên (hay xoang hàm) là xoang lớn nhất trong các xoang cạnh mũi, chiếm gần hết thể tích của thân xương hàm trên. Nó có hình tháp với đỉnh hướng về mỏm gò má và nền là thành ngoài của ổ mũi.
+Câu 82. Sàn của xoang hàm trên liên quan mật thiết với cấu trúc nào, giải thích cho nguyên nhân gây viêm xoang do răng?
+A. Sàn ổ mắt.
+B. Hố chân bướm khẩu cái.
+C. Chân các răng tiền cối và răng cối trên.
+D. Ổ mũi.
+Đáp án: C
+Giải thích: Sàn của xoang hàm trên được tạo bởi mỏm huyệt răng của xương hàm trên và nằm rất gần, đôi khi chỉ được ngăn cách bởi một lớp xương mỏng, với chân của các răng tiền cối (răng cối nhỏ) và răng cối (răng cối lớn) hàm trên. Do đó, nhiễm trùng từ chân răng (áp xe quanh chóp) có thể dễ dàng phá hủy lớp xương này và lan vào xoang, gây viêm xoang hàm trên do răng.
+Câu 83. Thành bên của xoang bướm có các gờ lồi do các cấu trúc mạch máu-thần kinh quan trọng gây nên. Cấu trúc nào sau đây KHÔNG nằm ở thành bên xoang bướm?
+A. Động mạch cảnh trong.
+B. Thần kinh thị giác.
+C. Thần kinh hàm dưới (V3).
+D. Thần kinh hàm trên (V2).
+Đáp án: C
+Giải thích: Thành bên của xoang bướm liên quan mật thiết với xoang hang. Các cấu trúc nằm trong hoặc cạnh xoang hang sẽ tạo gờ lồi vào xoang bướm, bao gồm động mạch cảnh trong, thần kinh thị giác (nằm trên và ngoài), thần kinh hàm trên (V2), và thần kinh ống chân bướm. Thần kinh hàm dưới (V3) nằm thấp hơn và ngoài hơn, không tạo gờ lồi trực tiếp vào xoang bướm.
+Câu 84. Các xoang sàng được chia thành mấy nhóm chính về mặt giải phẫu?
+A. 2 nhóm: trước và sau.
+B. 3 nhóm: trước, giữa và sau.
+C. 4 nhóm: trên, dưới, trước, sau.
+D. Chỉ có 1 nhóm duy nhất.
+Đáp án: B
+Giải thích: Về mặt giải phẫu, mê đạo sàng được tạo nên từ nhiều hốc khí nhỏ và được chia thành 3 nhóm: các xoang sàng trước, các xoang sàng giữa, và các xoang sàng sau, dựa trên vị trí và đường dẫn lưu của chúng. Tuy nhiên, trên lâm sàng, các xoang sàng giữa thường được gộp vào nhóm trước.
+Câu 85. Lỗ mở của xoang trán (ống trán mũi) thường đổ vào đâu?
+A. Ngách mũi trên.
+B. Phần trước của ngách mũi giữa, thường vào phễu sàng.
+C. Trực tiếp vào nóc ổ mũi.
+D. Ngách bướm-sàng.
+Đáp án: B
+Giải thích: Xoang trán dẫn lưu xuống dưới qua một ống hoặc ngách gọi là ống trán mũi (hay ngách trán). Ống này thường mở vào phần trước trên của ngách mũi giữa, cụ thể là vào phễu sàng hoặc gần đó.
+Câu 86. Một bệnh nhân bị viêm xoang hàm trên tái phát. Phim CT cho thấy lỗ thông xoang bị tắc. Vị trí của lỗ thông này nằm ở đâu trên thành xoang?
+A. Góc trước dưới của thành trong.
+B. Góc sau trên của thành trong.
+C. Chính giữa sàn xoang.
+D. Chính giữa trần xoang.
+Đáp án: B
+Giải thích: Lỗ thông tự nhiên của xoang hàm trên nằm ở góc sau trên của thành trong (nền xoang). Vị trí cao này gây bất lợi cho sự dẫn lưu, làm cho dịch dễ bị ứ đọng khi chức năng lông chuyển bị suy giảm hoặc khi lỗ thông bị viêm nề, bít tắc.
+Câu 87. Tình trạng viêm mủ các xoang cạnh mũi phụ thuộc vào tình trạng thông thoáng của cấu trúc nào?
+A. Các lỗ mũi sau.
+B. Các "vùng tiền xoang" (phức hợp lỗ ngách và ngách bướm-sàng).
+C. Vách mũi.
+D. Tiền đình mũi.
+Đáp án: B
+Giải thích: Sinh lý bệnh của viêm xoang chủ yếu xoay quanh sự tắc nghẽn. Các xoang chỉ có thể khỏe mạnh khi các đường dẫn lưu của chúng thông thoáng. Các đường dẫn lưu này, được gọi là "vùng tiền xoang", bao gồm phức hợp lỗ ngách (cho nhóm xoang trước) và ngách mũi trên/ngách bướm-sàng (cho nhóm xoang sau). Khi các vùng này bị tắc do viêm, polyp hay dị dạng giải phẫu, sự trao đổi khí và thanh thải dịch nhầy của xoang sẽ bị đình trệ, tạo điều kiện cho vi khuẩn phát triển.
+Câu 88. Trần của xoang hàm trên chính là cấu trúc nào?
+A. Sàn ổ mũi.
+B. Sàn ổ mắt.
+C. Thành ngoài ổ mũi.
+D. Mặt dưới thái dương của xương hàm trên.
+Đáp án: B
+Giải thích: Xoang hàm trên nằm ngay dưới ổ mắt. Do đó, trần của xoang hàm trên cũng chính là sàn của ổ mắt. Rãnh và ống dưới ổ mắt, chứa bó mạch-thần kinh dưới ổ mắt, nằm trong cấu trúc xương mỏng này. Chấn thương hoặc phẫu thuật ở vùng này có thể gây tổn thương cho cả hai khoang.
+Câu 89. Vách ngăn giữa hai xoang bướm có đặc điểm gì?
+A. Luôn nằm đúng trên đường giữa.
+B. Thường lệch khỏi đường giữa.
+C. Luôn bị khiếm khuyết, tạo thành một xoang duy nhất.
+D. Được tạo bởi xương lá mía.
+Đáp án: B
+Giải thích: Hai xoang bướm được ngăn cách bởi một vách xương mỏng. Vách ngăn này rất hiếm khi nằm chính xác trên đường giữa mà thường bị lệch sang một bên, tạo ra hai xoang có kích thước không đều nhau.
+Câu 90. Trong phẫu thuật nội soi mũi xoang chức năng (FESS), mục tiêu chính là gì?
+A. Lấy bỏ toàn bộ niêm mạc bệnh lý trong các xoang.
+B. Tạo ra các lỗ thông xoang mới ở vị trí thấp hơn.
+C. Mở rộng các lỗ thông tự nhiên và các đường dẫn lưu bị tắc nghẽn.
+D. Cắt bỏ hoàn toàn các xoang bị viêm.
+Đáp án: C
+Giải thích: Triết lý của FESS là phục hồi lại sinh lý bình thường của xoang. Thay vì nạo bỏ toàn bộ niêm mạc, phẫu thuật này tập trung vào việc giải quyết sự tắc nghẽn tại các "vùng tiền xoang" như phức hợp lỗ ngách. Bằng cách mở rộng các lỗ thông tự nhiên và loại bỏ các cản trở (polyp, mỏm móc, bọt sàng phì đại), phẫu thuật giúp tái lập sự thông khí và dẫn lưu, cho phép niêm mạc xoang tự hồi phục.
+Câu 91. Thành sau của xoang hàm trên là cấu trúc nào?
+A. Mặt mặt (trước) của xương hàm trên.
+B. Mỏm huyệt răng.
+C. Mặt dưới thái dương của xương hàm trên.
+D. Mảnh thẳng đứng của xương khẩu cái.
+Đáp án: C
+Giải thích: Thành sau của xoang hàm trên ngăn cách xoang với hố chân bướm khẩu cái và hố dưới thái dương. Thành này được tạo bởi mặt dưới thái dương của thân xương hàm trên.
+Câu 92. Một bệnh nhân bị viêm xoang trán cấp, biến chứng gây viêm mô tế bào ổ mắt. Con đường lây lan có khả năng nhất là qua đâu?
+A. Qua ống lệ mũi.
+B. Qua sàn xoang trán (trần ổ mắt).
+C. Theo đường máu qua tĩnh mạch mắt.
+D. Qua lỗ trên ổ mắt.
+Đáp án: B
+Giải thích: Xoang trán nằm ngay phía trên ổ mắt, ngăn cách bởi một vách xương mỏng là sàn xoang trán (cũng là trần ổ mắt). Nhiễm trùng nặng trong xoang trán có thể gây viêm xương và phá hủy vách xương này, cho phép mủ và tình trạng viêm lan trực tiếp vào các mô mềm của ổ mắt.
+Câu 93. Các xoang sàng giữa (các xoang bọt) thường mở vào ngách mũi giữa bởi một hoặc nhiều lỗ ở trên cấu trúc nào?
+A. Mỏm móc.
+B. Phễu sàng.
+C. Bọt sàng.
+D. Xoăn mũi dưới.
+Đáp án: C
+Giải thích: Các xoang sàng giữa chính là các cấu trúc tạo nên bọt sàng. Do đó, lỗ thông của chúng thường mở ra ngay trên bề mặt của bọt sàng để đổ vào ngách mũi giữa.
+Câu 94. Khi khám nội soi, nếu thấy mủ chảy từ ngách mũi trên và ngách bướm-sàng, chảy xuống hầu ở vị trí trên và sau lỗ vòi tai, thì tình trạng viêm có khả năng ở đâu?
+A. Nhóm xoang trước.
+B. Chỉ ở xoang hàm trên.
+C. Nhóm xoang sau (xoang sàng sau và xoang bướm).
+D. Chỉ ở xoang trán.
+Đáp án: C
+Giải thích: Đây là hình ảnh đặc trưng của dòng chảy sau. Dịch tiết từ nhóm xoang sau (xoang sàng sau đổ vào ngách trên, xoang bướm đổ vào ngách bướm-sàng) sẽ chảy xuống theo một đường cao và sau hơn so với dòng chảy từ nhóm xoang trước, đi ở phía trên và sau gờ vòi (lỗ vòi tai).
+Câu 95. Đỉnh của xoang hàm trên hướng về phía cấu trúc nào?
+A. Mỏm trán của xương hàm trên.
+B. Mỏm gò má của xương hàm trên.
+C. Mỏm huyệt răng của xương hàm trên.
+D. Mỏm khẩu cái của xương hàm trên.
+Đáp án: B
+Giải thích: Xoang hàm trên được mô tả có hình tháp, với nền là thành ngoài ổ mũi. Đỉnh của hình tháp này hướng ra ngoài, vào trong xương gò má, tương ứng với mỏm gò má của xương hàm trên.
+Câu 96. Mê đạo sàng nằm giữa hai cấu trúc nào?
+A. Ổ mũi và ổ mắt.
+B. Ổ mũi và xoang bướm.
+C. Ổ mũi và ổ miệng.
+D. Ổ mũi và hố sọ trước.
+Đáp án: A
+Giải thích: Mê đạo sàng là một khối các xoang khí có thành mỏng. Thành ngoài của mê đạo sàng chính là mảnh ổ mắt của xương sàng (còn gọi là xương giấy), tạo nên một phần lớn của thành trong ổ mắt. Do đó, mê đạo sàng nằm kẹp giữa ổ mũi ở trong và ổ mắt ở ngoài.
+Câu 97. Thành trước của xoang trán là cấu trúc nào?
+A. Bản trong của xương trán.
+B. Bản ngoài của xương trán.
+C. Mảnh ổ mắt của xương trán.
+D. Gai mũi của xương trán.
+Đáp án: B
+Giải thích: Xoang trán nằm trong xương trán, giữa hai bản xương. Thành trước của xoang, có thể sờ thấy được từ bên ngoài, là bản ngoài của xương trán. Thành sau của xoang là bản trong, ngăn cách xoang với hố sọ trước và màng não.
+Câu 98. Trong trường hợp viêm xoang sàng sau, nhiễm trùng có thể lan đến thần kinh thị giác vì sự liên quan gần gũi. Thần kinh thị giác thường nằm ở đâu so với các xoang sàng sau?
+A. Phía trên và ngoài.
+B. Phía dưới và trong.
+C. Phía trước.
+D. Phía sau.
+Đáp án: A
+Giải thích: Thần kinh thị giác chạy trong ống thị giác, nằm ở góc trên ngoài của xoang bướm. Các tế bào sàng sau cùng (tế bào Onodi) có thể phát triển ra sau và bao quanh ống thị giác. Do đó, viêm ở các tế bào sàng sau này có thể gây viêm dây thần kinh thị giác, một biến chứng nghiêm trọng.
+Câu 99. Thành trước của xoang hàm trên được tạo nên bởi cấu trúc nào?
+A. Mặt dưới thái dương của xương hàm trên.
+B. Mặt ổ mắt của xương hàm trên.
+C. Mặt mặt (trước) của xương hàm trên.
+D. Mảnh thẳng đứng của xương khẩu cái.
+Đáp án: C
+Giải thích: Thành trước của xoang hàm trên chính là mặt trước của thân xương hàm trên, vùng má. Hố nanh là một chỗ lõm trên thành này, là một mốc để phẫu thuật viên có thể mở vào xoang hàm trên từ phía trước (phẫu thuật Caldwell-Luc).
+Câu 100. Lý do chính khiến việc kiểm tra phức hợp lỗ ngách bằng nội soi có giá trị chẩn đoán cao trong viêm xoang là gì?
+A. Vì đây là nơi chứa niêm mạc khứu giác.
+B. Vì đây là nơi có điểm mạch Kiesselbach.
+C. Vì đây là vùng dẫn lưu chung của đa số các xoang và là nơi thường xảy ra tắc nghẽn.
+D. Vì đây là đường vào duy nhất để quan sát tất cả các xoang.
+Đáp án: C
+Giải thích: Phức hợp lỗ ngách ở ngách mũi giữa là "nút cổ chai" của hệ thống xoang. Tình trạng của nó phản ánh sức khỏe của nhóm xoang trước (trán, hàm, sàng trước). Việc nội soi và quan sát thấy niêm mạc phù nề, polyp hay mủ ở vùng này cho phép chẩn đoán chính xác nguyên nhân gây viêm xoang và hướng dẫn điều trị một cách hiệu quả.
+ 
+Phần II: Giải phẫu Hầu và các Cấu Trúc Liên Quan 
+Mục 2.1: Tỵ Hầu và Khẩu Hầu 
+Câu 101. Hầu được chia thành ba phần từ trên xuống dưới là:
+A. Tỵ hầu, thanh hầu, khẩu hầu.
+B. Khẩu hầu, tỵ hầu, thanh hầu.
+C. Tỵ hầu, khẩu hầu, thanh hầu.
+D. Thanh hầu, khẩu hầu, tỵ hầu.
+Đáp án: C
+Giải thích: Hầu là một ống cơ-màng đi từ nền sọ đến bờ dưới sụn nhẫn. Dựa vào các khoang mà nó thông ra trước, hầu được chia thành 3 phần theo thứ tự từ trên xuống: tỵ hầu (thông với ổ mũi), khẩu hầu (thông với ổ miệng), và thanh hầu (thông với thanh quản).
+Câu 102. Tỵ hầu nằm ở đâu?
+A. Sau ổ miệng, dưới khẩu cái mềm.
+B. Sau thanh quản, trên thực quản.
+C. Sau các lỗ mũi sau, trên khẩu cái mềm.
+D. Trước cột sống cổ, ngang mức sụn giáp.
+Đáp án: C
+Giải thích: Tỵ hầu là phần cao nhất của hầu. Nó nằm ngay sau các lỗ mũi sau và ở phía trên của khẩu cái mềm. Các thành của nó, trừ sàn là khẩu cái mềm di động, đều cứng và không bị xẹp.
+Câu 103. Hạnh nhân hầu (V.A) là một khối mô bạch huyết nằm ở đâu trong tỵ hầu?
+A. Ở thành bên, quanh lỗ vòi tai.
+B. Ở sàn, trên mặt trên khẩu cái mềm.
+C. Ở thành trên-sau (vòm hầu).
+D. Ở thành trước, ngay sau lỗ mũi sau.
+Đáp án: C
+Giải thích: Hạnh nhân hầu là một khối mô bạch huyết không có vỏ bọc, nằm ở niêm mạc của đường giữa, tại chỗ gặp nhau của trần và thành sau tỵ hầu (còn gọi là vòm hầu). Sự phì đại của nó ở trẻ em là nguyên nhân chính gây ngạt mũi và các vấn đề về tai giữa.
+Câu 104. Lỗ hầu của vòi tai (lỗ vòi Eustachi) nằm ở thành nào của tỵ hầu?
+A. Thành trên.
+B. Thành sau.
+C. Thành bên.
+D. Sàn.
+Đáp án: C
+Giải thích: Trên mỗi thành bên của tỵ hầu có một lỗ quan trọng là lỗ hầu của vòi tai. Lỗ này giúp thông thương giữa tỵ hầu và hòm nhĩ, có vai trò cân bằng áp suất tai giữa. Nó nằm cách đầu sau của xoăn mũi dưới khoảng 10-12 mm về phía sau.
+Câu 105. Gờ vòi là một gờ niêm mạc nổi lên, được tạo bởi cấu trúc nào bên dưới?
+A. Cơ nâng màn khẩu cái.
+B. Cơ căng màn khẩu cái.
+C. Phần sụn của vòi tai.
+D. Hạnh nhân vòi.
+Đáp án: C
+Giải thích: Gờ vòi là một gờ hình móng ngựa nổi rõ, giới hạn lỗ hầu của vòi tai ở phía trên và sau. Sự nổi lên này là do niêm mạc phủ lên đầu trong của phần sụn của vòi tai, nơi sụn này lồi vào lòng tỵ hầu.
+Câu 106. Ngách hầu (hố Rosenmüller) là một chỗ lõm ở thành bên tỵ hầu, nằm ở đâu so với gờ vòi?
+A. Phía trước gờ vòi.
+B. Phía dưới gờ vòi.
+C. Phía trên gờ vòi.
+D. Phía sau gờ vòi.
+Đáp án: D
+Giải thích: Ngách hầu, hay hố Rosenmüller, là một ngách tịt nằm ở thành bên của tỵ hầu, ngay phía sau và trên gờ vòi. Đây là một vị trí "khuất", khó quan sát và là nơi thường xuất phát của ung thư vòm hầu.
+Câu 107. Một trẻ 5 tuổi bị viêm tai giữa ứ dịch tái phát và thở miệng. Nguyên nhân giải phẫu có khả năng nhất là gì?
+A. Hạnh nhân khẩu cái phì đại.
+B. Hạnh nhân hầu phì đại.
+C. Lệch vách mũi.
+D. Polyp mũi.
+Đáp án: B
+Giải thích: Hạnh nhân hầu (V.A) nằm ở vị trí chiến lược. Khi phì đại, nó có thể gây ra hai vấn đề cùng lúc: (1) bít tắc lỗ mũi sau gây ngạt mũi, thở miệng; và (2) chèn ép vào lỗ vòi tai, làm rối loạn chức năng thông khí của vòi, dẫn đến áp suất âm trong tai giữa và ứ dịch (viêm tai giữa ứ dịch). Đây là bệnh cảnh rất điển hình ở trẻ em trong độ tuổi từ 3-7.
+Câu 108. Khẩu hầu trải dài từ đâu đến đâu?
+A. Từ khẩu cái mềm đến bờ trên của thượng thiệt.
+B. Từ lỗ mũi sau đến khẩu cái mềm.
+C. Từ bờ trên thượng thiệt đến bờ dưới sụn nhẫn.
+D. Từ nền sọ đến khẩu cái mềm.
+Đáp án: A
+Giải thích: Khẩu hầu là phần giữa của hầu, nằm sau ổ miệng. Giới hạn trên của nó là mặt dưới của khẩu cái mềm, và giới hạn dưới là bờ trên của sụn thượng thiệt.
+Câu 109. Eo họng là lối thông giữa ổ miệng và khẩu hầu, được giới hạn bởi các cấu trúc nào?
+A. Lưỡi gà ở trên, cung khẩu cái hầu ở hai bên, rễ lưỡi ở dưới.
+B. Lưỡi gà ở trên, cung khẩu cái lưỡi ở hai bên, lưng lưỡi ở dưới.
+C. Khẩu cái mềm ở trên, má ở hai bên, sàn miệng ở dưới.
+D. Môi ở trên, răng ở hai bên, lưỡi ở dưới.
+Đáp án: B
+Giải thích: Eo họng được giới hạn ở trên bởi lưỡi gà và bờ tự do của khẩu cái mềm, ở hai bên bởi các cung khẩu cái-lưỡi (trụ trước), và ở dưới bởi mặt hầu của lưng lưỡi.
+Câu 110. Hạnh nhân khẩu cái (amidan) nằm trong hố hạnh nhân, giữa hai cấu trúc nào?
+A. Cung khẩu cái lưỡi ở trước và cung khẩu cái hầu ở sau.
+B. Cung khẩu cái hầu ở trước và thành sau hầu ở sau.
+C. Lưỡi gà ở trên và hạnh nhân lưỡi ở dưới.
+D. Khẩu cái mềm ở trên và rễ lưỡi ở dưới.
+Đáp án: A
+Giải thích: Hố hạnh nhân là một khoang ở thành bên khẩu hầu. Nó được giới hạn phía trước bởi cung khẩu cái-lưỡi (trụ trước) và phía sau bởi cung khẩu cái-hầu (trụ sau). Hạnh nhân khẩu cái nằm gọn trong hố này.
+Câu 111. Cung khẩu cái-lưỡi (trụ trước của họng) chứa cơ nào bên trong?
+A. Cơ khẩu cái-hầu.
+B. Cơ nâng màn khẩu cái.
+C. Cơ khẩu cái-lưỡi.
+D. Cơ trâm-lưỡi.
+Đáp án: C
+Giải thích: Mỗi cung được tạo bởi một cơ bên dưới và lớp niêm mạc phủ lên trên. Cung khẩu cái-lưỡi, đi từ khẩu cái mềm đến bờ bên của lưỡi, chứa cơ khẩu cái-lưỡi.
+Câu 112. Thung lũng thượng thiệt là một chỗ lõm nằm ở đâu?
+A. Giữa hai nếp phễu-thượng thiệt.
+B. Giữa nếp lưỡi-thượng thiệt giữa và nếp lưỡi-thượng thiệt bên.
+C. Trên bề mặt hạnh nhân khẩu cái.
+D. Trong ngách hầu.
+Đáp án: B
+Giải thích: Niêm mạc từ mặt hầu của lưỡi lật lên sụn thượng thiệt tạo thành ba nếp: một nếp giữa và hai nếp bên. Thung lũng thượng thiệt là hai chỗ trũng nằm ở hai bên của nếp giữa, giữa nếp này và mỗi nếp bên. Đây là nơi thức ăn lỏng và nước bọt có thể đọng lại, và cũng là nơi dị vật như xương cá có thể mắc kẹt.
+Câu 113. Động mạch chính cấp máu cho hạnh nhân khẩu cái là nhánh của động mạch nào?
+A. Động mạch lưỡi.
+B. Động mạch hầu lên.
+C. Động mạch mặt.
+D. Động mạch hàm trên.
+Đáp án: C
+Giải thích: Hạnh nhân khẩu cái nhận máu từ nhiều nguồn, nhưng nhánh lớn nhất và quan trọng nhất là động mạch hạnh nhân, thường xuất phát từ động mạch mặt. Động mạch này xuyên qua cơ khít hầu trên để đi vào cực dưới của hạnh nhân. Việc kiểm soát chảy máu từ cuống mạch này là một bước quan trọng trong phẫu thuật cắt amidan.
+Câu 114. Một bệnh nhân bị viêm amidan cấp có triệu chứng đau lan lên tai cùng bên. Hiện tượng đau lan này được giải thích do sự chi phối cảm giác chung của thần kinh nào cho cả hai vùng?
+A. Thần kinh V (sinh ba).
+B. Thần kinh VII (mặt).
+C. Thần kinh IX (lưỡi hầu).
+D. Thần kinh X (lang thang).
+Đáp án: C
+Giải thích: Thần kinh lưỡi hầu (IX) chi phối cảm giác cho vùng khẩu hầu, bao gồm cả hạnh nhân khẩu cái. Đồng thời, nhánh nhĩ (dây Jacobson) của thần kinh IX cũng chi phối cảm giác cho hòm nhĩ (tai giữa). Do có chung đường dẫn truyền thần kinh cảm giác, tín hiệu đau từ amidan bị viêm có thể được não bộ diễn giải nhầm là đến từ tai, gây ra hiện tượng đau tai phản xạ.
+Câu 115. Cấu trúc nào sau đây KHÔNG phải là một phần của vòng bạch huyết Waldeyer?
+A. Hạnh nhân hầu (V.A).
+B. Hạnh nhân vòi.
+C. Hạnh nhân khẩu cái (amidan).
+D. Các hạch bạch huyết cổ sâu.
+Đáp án: D
+Giải thích: Vòng bạch huyết Waldeyer là một vòng mô bạch huyết nằm ở cửa ngõ của đường hô hấp và tiêu hóa, bao gồm: hạnh nhân hầu (ở trên), hai hạnh nhân vòi (ở hai bên, quanh lỗ vòi tai), hai hạnh nhân khẩu cái (ở hai bên, trong khẩu hầu), và hạnh nhân lưỡi (ở dưới, tại rễ lưỡi). Các hạch bạch huyết cổ sâu là nơi dẫn lưu bạch huyết từ vòng Waldeyer, không phải là một phần của vòng này.
+Câu 116. Động mạch cảnh trong nằm ở vị trí nào so với hạnh nhân khẩu cái?
+A. Khoảng 25 mm ở phía trước và trong.
+B. Ngay sát mặt ngoài của bao hạnh nhân.
+C. Khoảng 25 mm ở phía sau và ngoài.
+D. Ngay phía trên cực trên của hạnh nhân.
+Đáp án: C
+Giải thích: Động mạch cảnh trong là một cấu trúc cực kỳ quan trọng nằm trong khoang bên hầu. Nó có một khoảng cách an toàn tương đối so với giường hạnh nhân, nằm cách khoảng 2.5 cm (25 mm) về phía sau và ngoài. Tuy nhiên, trong một số trường hợp hiếm gặp, động mạch có thể có đường đi bất thường, cong vào trong và nằm gần hố hạnh nhân hơn, tạo ra nguy cơ tổn thương thảm khốc khi phẫu thuật cắt amidan.
+Câu 117. Trong phẫu thuật cắt amidan, chảy máu từ góc trên của hố hạnh nhân thường xuất phát từ tĩnh mạch nào?
+A. Tĩnh mạch mặt.
+B. Tĩnh mạch cảnh trong.
+C. Tĩnh mạch khẩu cái ngoài (tĩnh mạch cạnh hạnh nhân).
+D. Đám rối tĩnh mạch chân bướm.
+Đáp án: C
+Giải thích: Tĩnh mạch khẩu cái ngoài, hay tĩnh mạch cạnh hạnh nhân, là một tĩnh mạch quan trọng đi từ khẩu cái mềm xuống, chạy ở mặt ngoài bao hạnh nhân, thường ở gần cực trên. Nó thường là nguồn gây chảy máu khó cầm ở góc trên của giường hạnh nhân sau khi cắt amidan.
+Câu 118. Cân khẩu cái được tạo nên chủ yếu từ gân của cơ nào?
+A. Cơ nâng màn khẩu cái.
+B. Cơ căng màn khẩu cái.
+C. Cơ khẩu cái-hầu.
+D. Cơ lưỡi gà.
+Đáp án: B
+Giải thích: Cân khẩu cái là một tấm sợi mỏng, chắc, tạo thành bộ khung cho khẩu cái mềm. Nó được hình thành từ các gân tỏa rộng ra của hai cơ căng màn khẩu cái sau khi chúng vòng qua móc chân bướm. Các cơ khác của khẩu cái mềm sẽ bám vào cân này.
+Câu 119. Hạch bạch huyết nào thường sưng to và sờ thấy được trong viêm amidan cấp, nằm ở vị trí khoảng 1-2 cm dưới góc hàm dưới?
+A. Hạch dưới cằm.
+B. Hạch cảnh-hai bụng (thuộc nhóm hạch cổ sâu trên).
+C. Hạch sau hầu.
+D. Hạch mang tai.
+Đáp án: B
+Giải thích: Bạch huyết từ hạnh nhân khẩu cái đổ trực tiếp vào các hạch cổ sâu trên, đặc biệt là hạch cảnh-hai bụng. Hạch này nằm ở vị trí nơi tĩnh mạch cảnh trong bị bụng sau cơ hai bụng bắt chéo. Khi viêm amidan, hạch này thường sưng to, đau, và có thể sờ thấy được ở ngay dưới góc hàm, trước cơ ức-đòn-chũm.
+Câu 120. Một người đàn ông 50 tuổi đến khám vì ù tai phải và nghe kém bên phải mới xuất hiện. Nội soi tai mũi họng phát hiện một khối u sùi ở vùng vòm họng, che lấp lỗ vòi tai phải. Chẩn đoán có khả năng nhất là gì?
+A. Áp xe quanh hạnh nhân.
+B. Ung thư khẩu hầu.
+C. Ung thư tỵ hầu (vòm họng).
+D. Polyp mũi sau.
+Đáp án: C
+Giải thích: Bệnh cảnh một bệnh nhân trung niên có triệu chứng về tai một bên (ù tai, nghe kém do tắc vòi) và có khối u ở vùng tỵ hầu (vòm họng) là rất điển hình cho ung thư tỵ hầu. Khối u phát triển ở vòm hoặc ở hố Rosenmüller có thể dễ dàng xâm lấn hoặc chèn ép vào lỗ vòi tai, gây rối loạn chức năng tai giữa.
+Câu 121. Sàn của tỵ hầu được tạo nên bởi cấu trúc nào?
+A. Khẩu cái cứng.
+B. Mặt trên của khẩu cái mềm.
+C. Thân xương bướm.
+D. Cung trước đốt đội.
+Đáp án: B
+Giải thích: Tỵ hầu nằm trên khẩu cái mềm. Do đó, mặt trên (mặt mũi) của khẩu cái mềm chính là sàn di động của tỵ hầu. Khi nuốt, khẩu cái mềm nâng lên để đóng eo hầu, ngăn cách tỵ hầu với khẩu hầu.
+Câu 122. Động tác đóng eo họng (ngăn cách ổ miệng và khẩu hầu) được thực hiện chủ yếu bởi cơ nào?
+A. Cơ nâng màn khẩu cái.
+B. Cơ khẩu cái-lưỡi.
+C. Cơ khẩu cái-hầu.
+D. Cơ lưỡi gà.
+Đáp án: B
+Giải thích: Cơ khẩu cái-lưỡi tạo nên cung khẩu cái-lưỡi (trụ trước). Khi cơ này co, nó kéo rễ lưỡi lên trên và ra sau, đồng thời kéo khẩu cái mềm xuống dưới và ra trước, làm hẹp và đóng eo họng lại. Đây là một động tác quan trọng trong giai đoạn miệng của quá trình nuốt.
+Câu 123. Niêm mạc mặt miệng của khẩu cái mềm được lót bởi biểu mô gì?
+A. Biểu mô trụ giả tầng có lông chuyển.
+B. Biểu mô vảy tầng sừng hóa.
+C. Biểu mô vảy tầng không sừng hóa.
+D. Biểu mô vuông đơn.
+Đáp án: C
+Giải thích: Khẩu cái mềm có hai mặt. Mặt trên (mặt mũi) tiếp xúc với không khí nên được lót bởi biểu mô hô hấp (trụ giả tầng có lông). Mặt dưới (mặt miệng) tiếp xúc với thức ăn nên được lót bởi biểu mô vảy tầng không sừng hóa, có khả năng chống chịu sự cọ xát tốt hơn.
+Câu 124. Thần kinh lưỡi-hầu (IX) nằm ở vị trí nào so với hố hạnh nhân?
+A. Ở ngay bên ngoài thành cơ của hố hạnh nhân.
+B. Ở trong bao hạnh nhân.
+C. Ở phía trước cung khẩu cái-lưỡi.
+D. Ở phía sau cung khẩu cái-hầu.
+Đáp án: A
+Giải thích: Thần kinh lưỡi-hầu chạy xuống ở thành bên của hầu, ngay bên ngoài lớp cơ (cơ khít hầu trên). Vị trí này làm cho nó có nguy cơ bị tổn thương nếu phẫu thuật viên cắt amidan đi quá sâu, xuyên qua thành cơ của giường hạnh nhân.
+Câu 125. Túi hầu (túi Luschka) là một ngách tịt trên đường giữa, nằm ở bề mặt của cấu trúc nào?
+A. Hạnh nhân khẩu cái.
+B. Hạnh nhân hầu.
+C. Lưỡi gà.
+D. Sụn thượng thiệt.
+Đáp án: B
+Giải thích: Túi hầu là một di tích phôi thai (của đầu mút dây sống), có dạng một ngách tịt mở ra trên bề mặt của hạnh nhân hầu, thường ở đường giữa. Các nếp của hạnh nhân hầu thường tỏa ra từ ngách này. Viêm túi hầu có thể gây ra các triệu chứng ở vòm họng.
+Câu 126. Khi cơ nâng màn khẩu cái co, nó tạo ra một gờ niêm mạc quanh lỗ vòi tai gọi là gì?
+A. Gờ vòi.
+B. Nếp vòi-hầu.
+C. Gờ cơ nâng.
+D. Nếp vòi-khẩu cái.
+Đáp án: C
+Giải thích: Cơ nâng màn khẩu cái chạy ngay bên dưới và trong so với sụn vòi tai. Khi nó đi vào khẩu cái mềm, sự co của cơ làm nổi lên một gờ niêm mạc tròn, mềm, nằm ngay dưới và quanh lỗ vòi tai. Gờ này được gọi là gờ cơ nâng, khác với gờ vòi là do sụn tạo nên.
+Câu 127. Cảm giác chung từ phần lớn khẩu cái mềm được chi phối bởi thần kinh nào?
+A. Thần kinh khẩu cái lớn.
+B. Thần kinh khẩu cái bé.
+C. Thần kinh mũi khẩu cái.
+D. Nhánh hầu của thần kinh lưỡi-hầu.
+Đáp án: B
+Giải thích: Các thần kinh khẩu cái bé là các nhánh của thần kinh hàm trên (V2) từ hạch chân bướm khẩu cái. Chúng đi xuống qua các lỗ khẩu cái bé để chi phối cảm giác chung, vị giác và vận tiết cho khẩu cái mềm.
+Câu 128. Hạnh nhân khẩu cái đạt kích thước tối đa vào thời điểm nào?
+A. Lúc mới sinh.
+B. Thời thơ ấu (5-6 tuổi).
+C. Lúc dậy thì.
+D. Tuổi trưởng thành.
+Đáp án: C
+Giải thích: Giống như các mô bạch huyết khác, hạnh nhân khẩu cái phát triển nhanh trong thời thơ ấu và thường đạt kích thước lớn nhất vào giai đoạn dậy thì. Sau đó, nó bắt đầu thoái triển dần. Ngược lại, hạnh nhân hầu (V.A) thường đạt kích thước tương đối lớn nhất so với thể tích vòm họng vào khoảng 5 tuổi.
+Câu 129. Khe hạnh nhân là một khe sâu, có miệng mở vào phần nào của mặt trong hạnh nhân?
+A. Phần trên.
+B. Phần dưới.
+C. Phần trước.
+D. Phần sau.
+Đáp án: A
+Giải thích: Khe hạnh nhân, hay khe nội hạnh nhân, là di tích của túi hầu thứ hai trong phôi thai học. Nó là hốc lớn và sâu nhất của hạnh nhân, có miệng mở ra ở phần trên của mặt trong hạnh nhân. Đây là nơi các mảnh vụn và vi khuẩn có thể tích tụ, gây viêm.
+Câu 130. Phẫu thuật tạo hình lưỡi gà - khẩu cái - hầu (UPPP) được thực hiện để điều trị tình trạng nào?
+A. Viêm amidan mạn tính.
+B. Chảy máu cam sau.
+C. Ngáy và hội chứng ngưng thở khi ngủ do tắc nghẽn.
+D. Ung thư vòm họng.
+Đáp án: C
+Giải thích: Hội chứng ngưng thở khi ngủ do tắc nghẽn thường do sự xẹp của đường thở vùng hầu họng trong lúc ngủ. Phẫu thuật UPPP nhằm mục đích làm giảm thể tích và làm cứng các mô mềm ở vùng khẩu hầu, bao gồm cắt bỏ amidan, một phần khẩu cái mềm và lưỡi gà, và gấp nếp các trụ họng. Điều này giúp mở rộng đường thở và giảm khả năng rung động (gây ngáy) và xẹp lại.
+Mục 2.2: Thanh Hầu và các Khoang Quanh Hầu 
+Câu 131. Thanh hầu còn được gọi trên lâm sàng là gì?
+A. Thượng hầu.
+B. Trung hầu.
+C. Hạ hầu.
+D. Tiền hầu.
+Đáp án: C
+Giải thích: Thanh hầu là thuật ngữ giải phẫu. Trên lâm sàng, đặc biệt trong chuyên ngành Tai Mũi Họng và Ung bướu, phần hầu này thường được gọi là hạ hầu.
+Câu 132. Thanh hầu liên tiếp với cấu trúc nào ở phía dưới, tại mức bờ dưới sụn nhẫn (đốt sống cổ C6)?
+A. Khí quản.
+B. Thanh quản.
+C. Thực quản.
+D. Dạ dày.
+Đáp án: C
+Giải thích: Hầu là một ngã tư cho đường thở và đường ăn. Tại bờ dưới của sụn nhẫn, đường thở (thanh quản) đi ra phía trước để trở thành khí quản, còn đường ăn (thanh hầu) thu hẹp lại và đi ra sau để trở thành thực quản.
+Câu 133. Hố lê là một ngách của thanh hầu, được giới hạn ở trong bởi cấu trúc nào?
+A. Nếp phễu-thượng thiệt.
+B. Sụn giáp.
+C. Thành sau hầu.
+D. Sụn nhẫn.
+Đáp án: A
+Giải thích: Hố lê là hai rãnh thức ăn nằm ở hai bên của lối vào thanh quản. Nó được giới hạn ở phía trong bởi nếp phễu-thượng thiệt và các sụn phễu, sụn nhẫn bên dưới. Giới hạn ngoài của nó là mặt trong của sụn giáp và màng giáp-móng.
+Câu 134. Nhánh thần kinh nào nằm ngay dưới niêm mạc của hố lê và có nguy cơ bị tổn thương khi có dị vật hoặc trong phẫu thuật?
+A. Nhánh ngoài của thần kinh thanh quản trên.
+B. Nhánh trong của thần kinh thanh quản trên.
+C. Thần kinh thanh quản quặt ngược.
+D. Thần kinh lưỡi hầu.
+Đáp án: B
+Giải thích: Nhánh trong của thần kinh thanh quản trên xuyên qua màng giáp-móng để đi vào trong thanh quản. Nó chạy ngay dưới lớp niêm mạc của sàn hố lê. Vị trí nông này làm cho nó dễ bị tổn thương bởi dị vật sắc nhọn (như xương cá) mắc kẹt trong hố lê hoặc do dụng cụ khi thăm khám, phẫu thuật. Tổn thương thần kinh này gây mất cảm giác vùng thanh quản trên thanh môn, làm tăng nguy cơ hít sặc.
+Câu 135. Khoang sau hầu là một khoang ảo nằm giữa hai cấu trúc nào?
+A. Hầu và cột sống cổ.
+B. Hầu và mạc trước sống.
+C. Mạc trước sống và thân các đốt sống.
+D. Niêm mạc hầu và lớp cơ hầu.
+Đáp án: B
+Giải thích: Khoang sau hầu là một khoang chứa mô liên kết lỏng lẻo, cho phép hầu và thực quản trượt lên xuống trong lúc nuốt. Nó nằm ngay sau hầu và thực quản (được bao bọc bởi mạc má-hầu) và ở phía trước của mạc trước sống (lớp mạc bao phủ các cơ dài cổ và cột sống).
+Câu 136. Nhiễm trùng từ khoang sau hầu có thể lan xuống đâu một cách dễ dàng?
+A. Nền sọ.
+B. Khoang bên hầu.
+C. Trung thất sau.
+D. Ổ miệng.
+Đáp án: C
+Giải thích: Khoang sau hầu liên tục từ nền sọ ở trên xuống đến trung thất sau ở ngực. Do đó, nhiễm trùng trong khoang này (áp xe sau hầu) có thể lan rộng xuống dưới theo trọng lực, gây ra một biến chứng cực kỳ nguy hiểm là viêm trung thất.
+Câu 137. Khoang bên hầu được giới hạn ở phía ngoài bởi cơ nào?
+A. Cơ ức-đòn-chũm.
+B. Cơ chân bướm ngoài.
+C. Cơ chân bướm trong.
+D. Cơ cắn.
+Đáp án: C
+Giải thích: Khoang bên hầu là một khoang hình tháp ngược nằm ở hai bên hầu. Thành ngoài của nó được tạo bởi cơ chân bướm trong, bao tuyến mang tai và ngành lên của xương hàm dưới. Sự liên quan này giải thích tại sao nhiễm trùng trong khoang bên hầu gây kích thích cơ chân bướm trong và dẫn đến triệu chứng cứng khít hàm.
+Câu 138. Một bệnh nhân bị áp xe quanh hạnh nhân. Nếu nhiễm trùng phá vỡ thành cơ hầu và lan vào khoang bên hầu, triệu chứng lâm sàng nào sau đây có khả năng xuất hiện?
+A. Khàn tiếng.
+B. Khó thở thanh quản.
+C. Cứng khít hàm.
+D. Chảy nước mũi.
+Đáp án: C
+Giải thích: Như đã giải thích ở trên, khoang bên hầu chứa cơ chân bướm trong. Khi khoang này bị viêm và tụ mủ, cơ chân bướm trong bị kích thích gây co thắt phản xạ, dẫn đến tình trạng bệnh nhân không thể mở miệng rộng được, gọi là cứng khít hàm. Đây là một dấu hiệu "cờ đỏ", cho thấy nhiễm trùng đã lan ra ngoài khoang hạnh nhân và trở thành một áp xe khoang cổ sâu.
+Câu 139. Lối vào thanh quản được giới hạn ở phía trên bởi cấu trúc nào?
+A. Sụn nhẫn.
+B. Sụn phễu.
+C. Sụn thượng thiệt.
+D. Nếp tiền đình.
+Đáp án: C
+Giải thích: Lối vào thanh quản là một lỗ chếch, nhìn từ trên xuống và từ sau ra trước. Bờ trên và trước của nó được tạo bởi bờ tự do của sụn thượng thiệt. Hai bên là các nếp phễu-thượng thiệt, và phía sau dưới là các sụn phễu và sụn sừng.
+Câu 140. Khoang nội hầu là một khoang tiềm tàng nằm ở đâu?
+A. Giữa mặt trong của các cơ khít hầu và niêm mạc hầu.
+B. Giữa mặt ngoài của các cơ khít hầu và mạc má-hầu.
+C. Giữa mạc má-hầu và khoang bên hầu.
+D. Giữa mạc trước sống và cột sống.
+Đáp án: A
+Giải thích: Khoang nội hầu là một khoang ảo nằm ngay dưới lớp niêm mạc, giữa niêm mạc và lớp cơ của thành hầu. Khoang quanh hạnh nhân là một phần của khoang này. Nhiễm trùng có thể khu trú hoặc lan rộng trong khoang này trước khi phá vỡ lớp cơ để ra ngoài.
+Câu 141. Nhiễm trùng lan vào khoang sau hầu có thể gây ra triệu chứng nào sau đây do phồng thành sau hầu và kích thích màng não?
+A. Cứng gáy.
+B. Cứng khít hàm.
+C. Lệch lưỡi gà.
+D. Mất vị giác.
+Đáp án: A
+Giải thích: Khi có áp xe ở khoang sau hầu, thành sau hầu sẽ phồng lên, gây khó thở và khó nuốt. Đồng thời, tình trạng viêm ở ngay trước mạc trước sống và cột sống cổ có thể gây kích thích các rễ thần kinh và màng tủy, dẫn đến triệu chứng cứng gáy, tương tự như trong viêm màng não.
+Câu 142. Mạc hầu-nền là phần dày lên của lớp mạc dưới niêm mạc, bám vào đâu ở phía trên?
+A. Bờ dưới sụn nhẫn.
+B. Xương móng.
+C. Nền sọ (phần nền xương chẩm và phần đá xương thái dương).
+D. Cung răng trên.
+Đáp án: C
+Giải thích: Ở phần cao nhất của hầu, phía trên bờ trên của cơ khít hầu trên, thành hầu không có lớp cơ mà chỉ có lớp mạc dày và chắc gọi là mạc hầu-nền. Mạc này treo hầu vào nền sọ, bám vào củ hầu của xương chẩm và phần đá của xương thái dương.
+Câu 143. Mạc má-hầu là lớp mạc mỏng bao phủ mặt nào của các cơ hầu?
+A. Mặt trong.
+B. Mặt ngoài.
+C. Cả mặt trong và mặt ngoài.
+D. Không bao phủ cơ hầu.
+Đáp án: B
+Giải thích: Mạc má-hầu là một lớp mạc mỏng bao phủ mặt ngoài của các cơ khít hầu. Nó chạy liên tiếp ra trước, vượt qua đường đan chân bướm-hàm dưới để bao phủ mặt ngoài của cơ mút (cơ má), do đó có tên là mạc má-hầu.
+Câu 144. Một dị vật nhọn mắc ở hố lê có thể gây đau nhói khi nuốt. Cảm giác đau này được dẫn truyền bởi thần kinh nào?
+A. Thần kinh thanh quản quặt ngược.
+B. Nhánh trong của thần kinh thanh quản trên.
+C. Thần kinh hạ thiệt.
+D. Thần kinh lưỡi.
+Đáp án: B
+Giải thích: Nhánh trong của thần kinh thanh quản trên là nhánh thần kinh cảm giác chính cho vùng thanh quản và hạ hầu từ thanh môn trở lên, bao gồm cả niêm mạc của hố lê. Do đó, kích thích ở vùng này sẽ gây ra cảm giác đau được dẫn truyền theo thần kinh này.
+Câu 145. Trong lúc nuốt, thanh hầu và thanh quản được nâng lên đáng kể bởi nhóm cơ nào?
+A. Các cơ dưới móng.
+B. Các cơ trên móng và các cơ nâng hầu.
+C. Các cơ khít hầu.
+D. Các cơ của lưỡi.
+Đáp án: B
+Giải thích: Quá trình nuốt bao gồm việc nâng toàn bộ phức hợp hầu-thanh quản lên trên và ra trước. Động tác này được thực hiện bởi các cơ trên móng (như cơ hàm-móng, cằm-móng) và các cơ nâng hầu chạy dọc (như cơ trâm-hầu, khẩu cái-hầu).
+Câu 146. Khoang quanh hạnh nhân là một phần của khoang nào?
+A. Khoang bên hầu.
+B. Khoang sau hầu.
+C. Khoang nội hầu.
+D. Khoang dưới hàm.
+Đáp án: C
+Giải thích: Khoang quanh hạnh nhân là khoang mô liên kết lỏng lẻo nằm giữa bao hạnh nhân và thành cơ của hố hạnh nhân (cơ khít hầu trên). Về mặt giải phẫu, nó được coi là một phần của khoang nội hầu (khoang nằm giữa cơ và niêm mạc). Áp xe quanh hạnh nhân là sự tích mủ trong khoang này.
+Câu 147. Nhiễm trùng lan vào bao cảnh từ khoang bên hầu có thể gây ra biến chứng nguy hiểm nào?
+A. Huyết khối tĩnh mạch cảnh trong.
+B. Phình động mạch cảnh trong.
+C. Liệt thần kinh X, XI, XII.
+D. Tất cả các đáp án trên.
+Đáp án: A
+Giải thích: Bao cảnh chứa động mạch cảnh trong, tĩnh mạch cảnh trong và thần kinh lang thang (X). Khi nhiễm trùng từ khoang bên hầu lan vào và gây viêm bao cảnh, biến chứng thường gặp và nguy hiểm nhất là gây viêm tắc tĩnh mạch cảnh trong (hội chứng Lemierre), có thể dẫn đến nhiễm trùng huyết và thuyên tắc phổi nhiễm trùng.
+Câu 148. Thành trước không hoàn chỉnh của thanh hầu được tạo nên bởi cấu trúc nào?
+A. Mặt sau của thanh quản (sụn phễu, sụn nhẫn).
+B. Rễ lưỡi.
+C. Khẩu cái mềm.
+D. Thành sau hầu.
+Đáp án: A
+Giải thích: Thanh hầu nằm ngay sau thanh quản. Do đó, thành trước của nó chính là mặt sau của các cấu trúc thanh quản, bao gồm sụn thượng thiệt ở trên, và mặt sau của các sụn phễu, cơ gian phễu và bản sụn nhẫn ở dưới.
+Câu 149. Khoang bên hầu liên tiếp với khoang sau hầu ở đâu?
+A. Phía sau.
+B. Phía trước.
+C. Phía trên.
+D. Phía dưới.
+Đáp án: A
+Giải thích: Không có một vách ngăn mạc hoàn chỉnh giữa phần sau của khoang bên hầu và khoang sau hầu. Hai khoang này thông thương với nhau, cho phép nhiễm trùng có thể lan từ bên này sang bên kia hoặc từ khoang bên hầu ra khoang sau hầu.
+Câu 150. Một bệnh nhân bị áp xe sau hầu lớn. Khi khám họng, bác sĩ sẽ thấy dấu hiệu gì?
+A. Lưỡi gà bị đẩy lệch sang một bên.
+B. Thành sau hầu phồng lên, đẩy về phía trước.
+C. Amidan sưng to, đỏ.
+D. Sàn miệng bị đẩy lên cao.
+Đáp án: B
+Giải thích: Áp xe sau hầu là sự tích tụ mủ trong khoang sau hầu, ngay sau thành hầu. Điều này sẽ làm cho thành sau của hầu (khẩu hầu và thanh hầu) bị đẩy phồng ra phía trước, làm hẹp lòng hầu và có thể gây khó thở.
+Câu 151. Giới hạn dưới của khoang bên hầu là gì?
+A. Nền sọ.
+B. Xương móng và các cấu trúc trên móng.
+C. Xương đòn.
+D. Bờ dưới xương hàm dưới.
+Đáp án: B
+Giải thích: Khoang bên hầu là một khoang của vùng cổ trên móng. Giới hạn dưới của nó không rõ ràng nhưng được xác định bởi các cấu trúc ngang mức xương móng, đặc biệt là bao của tuyến dưới hàm.
+Câu 152. Đường đan hầu giữa, nơi bám của các cơ khít hầu, được tăng cường ở trên bởi một dải sợi bám vào đâu?
+A. Gai mũi sau.
+B. Mỏm trâm.
+C. Củ hầu xương chẩm.
+D. Sừng lớn xương móng.
+Đáp án: C
+Giải thích: Các sợi cơ của ba cơ khít hầu hai bên đan vào nhau ở đường giữa sau, tạo thành một đường đan hầu. Ở phía trên, đường đan này được treo vào nền sọ bởi một dải sợi chắc bám vào củ hầu trên phần nền của xương chẩm.
+Câu 153. Trong lúc nuốt, sụn thượng thiệt có vai trò gì?
+A. Nâng thanh quản lên.
+B. Mở rộng lối vào thực quản.
+C. Đậy kín lối vào thanh quản để ngăn thức ăn lọt vào đường thở.
+D. Co thắt hạ hầu.
+Đáp án: C
+Giải thích: Sụn thượng thiệt có hình chiếc lá. Trong khi nuốt, khi thanh quản được kéo lên và ra trước, gốc lưỡi đẩy ra sau, sụn thượng thiệt sẽ gập xuống như một chiếc nắp để đậy kín lối vào thanh quản, hướng luồng thức ăn đi vòng qua hai bên hố lê để xuống thực quản.
+Câu 154. Khoang sau hầu ở người lớn thường chứa cấu trúc gì?
+A. Tuyến giáp.
+B. Các hạch bạch huyết.
+C. Mô mỡ và mô liên kết lỏng lẻo.
+D. Tuyến ức.
+Đáp án: C
+Giải thích: Ở trẻ em, khoang sau hầu chứa các hạch bạch huyết (hạch Gillette), các hạch này thường teo đi khi lớn. Ở người lớn, khoang này chủ yếu chỉ chứa mô mỡ và mô liên kết lỏng lẻo, cho phép sự trượt của các tạng. Do đó, áp xe sau hầu ở người lớn thường do nguyên nhân thứ phát (lan từ nơi khác) hơn là nguyên phát.
+Câu 155. Một bệnh nhân bị ung thư hạ hầu ở vùng hố lê. Khối u có thể dễ dàng xâm lấn ra ngoài thanh quản qua cấu trúc nào?
+A. Dây thanh âm.
+B. Sụn phễu.
+C. Màng giáp-móng.
+D. Sụn nhẫn.
+Đáp án: C
+Giải thích: Hố lê được giới hạn bên ngoài bởi sụn giáp và màng giáp-móng. Màng giáp-móng là một màng sợi tương đối yếu. Ung thư phát triển ở hố lê có thể xâm lấn qua màng này để lan ra các mô mềm của vùng cổ.
+Mục 2.3: Các Cơ của Hầu và Khẩu Cái Mềm 
+Câu 156. Cơ nào sau đây có chức năng chính là nâng khẩu cái mềm lên và kéo ra sau để đóng eo hầu, ngăn cách tỵ hầu và khẩu hầu khi nuốt?
+A. Cơ căng màn khẩu cái.
+B. Cơ nâng màn khẩu cái.
+C. Cơ khẩu cái-lưỡi.
+D. Cơ khẩu cái-hầu.
+Đáp án: B
+Giải thích: Cơ nâng màn khẩu cái tạo thành một quai cơ treo khẩu cái mềm. Khi co, nó kéo phần sau của khẩu cái mềm lên trên và ra sau, áp vào thành sau hầu, thực hiện động tác đóng eo hầu. Đây là động tác tối quan trọng để ngăn thức ăn trào ngược lên mũi khi nuốt và để tạo ra các âm không phải âm mũi khi nói.
+Câu 157. Cơ nào sau đây được chi phối bởi thần kinh hàm dưới (V3) thay vì đám rối hầu?
+A. Cơ nâng màn khẩu cái.
+B. Cơ căng màn khẩu cái.
+C. Cơ khẩu cái-hầu.
+D. Cơ trâm-hầu.
+Đáp án: B
+Giải thích: Cơ căng màn khẩu cái là một ngoại lệ quan trọng về chi phối thần kinh. Nó không được chi phối bởi đám rối hầu (thần kinh X) như các cơ khẩu cái và hầu khác. Thay vào đó, nó nhận chi phối từ nhánh thần kinh cho cơ chân bướm trong, một nhánh của thần kinh hàm dưới (V3). Điều này liên quan đến nguồn gốc phôi thai học của nó từ cung mang thứ nhất.
+Câu 158. Cơ nào sau đây được chi phối trực tiếp bởi thần kinh lưỡi hầu (IX)?
+A. Cơ khít hầu trên.
+B. Cơ khít hầu giữa.
+C. Cơ khít hầu dưới.
+D. Cơ trâm-hầu.
+Đáp án: D
+Giải thích: Cơ trâm-hầu là ngoại lệ thứ hai về chi phối thần kinh của các cơ hầu. Nó là cơ duy nhất được chi phối vận động bởi thần kinh lưỡi hầu (IX). Thần kinh IX chui vào giữa cơ khít hầu trên và giữa cùng với cơ trâm-hầu để đi vào thành hầu.
+Câu 159. Động tác chính của các cơ khít hầu (trên, giữa, dưới) là gì?
+A. Nâng hầu lên trong khi nuốt.
+B. Co thắt hầu theo thứ tự từ trên xuống dưới để đẩy viên thức ăn xuống thực quản.
+C. Mở rộng lòng hầu để thở.
+D. Đóng lối vào thanh quản.
+Đáp án: B
+Giải thích: Ba cơ khít hầu xếp chồng lên nhau như ba chiếc cốc. Khi nuốt, chúng co thắt tuần tự: cơ khít hầu trên co trước, tiếp theo là cơ giữa, và cuối cùng là cơ dưới. Làn sóng co thắt này tạo ra áp lực đẩy viên thức ăn từ khẩu hầu xuống thanh hầu và vào thực quản.
+Câu 160. Cơ nào tạo nên cung khẩu cái-hầu (trụ sau của họng)?
+A. Cơ khẩu cái-lưỡi.
+B. Cơ vòi-hầu.
+C. Cơ khẩu cái-hầu.
+D. Cơ trâm-hầu.
+Đáp án: C
+Giải thích: Cung khẩu cái-hầu là một nếp niêm mạc nổi rõ ở phía sau hạnh nhân khẩu cái. Nếp này được tạo bởi cơ khẩu cái-hầu nằm bên dưới. Cơ này đi từ khẩu cái mềm xuống thành bên của hầu và sụn giáp.
+Câu 161. Cơ nhẫn-hầu là một phần của cơ khít hầu dưới và là thành phần chính của cấu trúc chức năng nào?
+A. Cơ thắt thực quản dưới.
+B. Cơ thắt thực quản trên.
+C. Van thanh môn.
+D. Eo họng.
+Đáp án: B
+Giải thích: Phần dưới cùng của cơ khít hầu dưới, tức là phần nhẫn-hầu, có các sợi chạy gần như theo vòng ngang và hòa lẫn với các sợi cơ vòng của thực quản. Phần cơ này luôn ở trong trạng thái co trương lực lúc nghỉ, tạo ra một vùng áp lực cao gọi là cơ thắt thực quản trên. Cơ này chỉ giãn ra trong giây lát để cho thức ăn đi qua khi nuốt.
+Câu 162. Một bệnh nhân khi khám được yêu cầu nói "A". Bác sĩ quan sát thấy lưỡi gà của bệnh nhân bị kéo lệch sang bên PHẢI. Tổn thương này gợi ý liệt thần kinh nào?
+A. Thần kinh X (lang thang) bên phải.
+B. Thần kinh X (lang thang) bên trái.
+C. Thần kinh IX (lưỡi hầu) bên phải.
+D. Thần kinh XII (hạ thiệt) bên trái.
+Đáp án: B
+Giải thích: Cơ nâng màn khẩu cái (chi phối bởi TK X) là cơ chính kéo khẩu cái mềm lên. Khi một bên bị liệt (ví dụ bên trái), cơ nâng bên đối diện (bên phải) sẽ co mạnh hơn và không bị đối kháng, do đó nó sẽ kéo toàn bộ khẩu cái mềm và lưỡi gà lên trên và về phía bên LÀNH (bên phải). Vì vậy, lưỡi gà lệch sang phải chứng tỏ liệt thần kinh X bên trái.
+Câu 163. Chức năng chính của cơ khẩu cái-hầu là gì? 
+A. Nâng khẩu cái mềm. 
+B. Căng khẩu cái mềm. 
+C. Nâng hầu và thanh quản, đồng thời kéo các cung khẩu cái-hầu vào trong để làm hẹp eo họng. D. Mở vòi tai.
+Đáp án: C 
+Giải thích: Cơ khẩu cái-hầu có hai chức năng chính: (1) là một cơ nâng hầu, nó kéo hầu và thanh quản lên trên trong khi nuốt; (2) khi co, nó kéo các cung khẩu cái-hầu (trụ sau) vào trong, làm hẹp eo họng, giúp hướng thức ăn xuống dưới.
+Câu 164. Cơ vòi-hầu có chức năng gì? 
+A. Đóng lỗ vòi tai. 
+B. Nâng hầu và có thể giúp mở lỗ vòi tai. 
+C. Hạ khẩu cái mềm. 
+D. Co thắt thành sau hầu.
+Đáp án: B 
+Giải thích: Cơ vòi-hầu là một cơ nhỏ đi từ phần sụn của vòi tai xuống thành hầu. Chức năng chính của nó là nâng hầu. Người ta cho rằng khi co, nó cũng có thể kéo vào thành sụn của vòi tai và giúp mở lỗ vòi tai để cân bằng áp suất.
+Câu 165. Cơ khít hầu trên KHÔNG có nguyên ủy từ cấu trúc nào sau đây? 
+A. Móc chân bướm và mảnh chân bướm trong. 
+B. Đường đan chân bướm-hàm. 
+C. Đường hàm-móng của xương hàm dưới. 
+D. Xương móng.
+Đáp án: D 
+Giải thích: Cơ khít hầu trên có nguyên ủy rất rộng, bám vào các cấu trúc ở phía trước, bao gồm: phần dưới mảnh chân bướm trong và móc chân bướm, đường đan chân bướm-hàm, phần sau của đường hàm-móng trên xương hàm dưới, và mặt bên của lưỡi. Nó không bám vào xương móng; xương móng là nơi bám của cơ khít hầu giữa.
+Câu 166. Cơ khít hầu giữa có nguyên ủy từ đâu? 
+A. Sụn giáp và sụn nhẫn. 
+B. Toàn bộ chiều dài của sừng lớn và sừng bé của xương móng. 
+C. Đường hàm-móng của xương hàm dưới. 
+D. Mỏm trâm.
+Đáp án: B 
+Giải thích: Cơ khít hầu giữa có hình quạt, có nguyên ủy từ sừng lớn và sừng bé của xương móng, cũng như từ phần dưới của dây chằng trâm-móng. Các thớ cơ sau đó tỏa ra sau và lên trên để bám vào đường đan hầu giữa.
+Câu 167. Cơ khít hầu dưới có hai phần là giáp-hầu và nhẫn-hầu. Phần giáp-hầu có nguyên ủy từ đâu? 
+A. Sừng lớn xương móng. 
+B. Đường chéo trên mặt ngoài mảnh sụn giáp. 
+C. Bờ dưới sụn nhẫn. 
+D. Mỏm trâm.
+Đáp án: B 
+Giải thích: Cơ khít hầu dưới có hai phần. Phần trên, là phần giáp-hầu, có nguyên ủy từ đường chéo của sụn giáp và một dải gân vắt qua cơ nhẫn-giáp. Phần dưới, là phần nhẫn-hầu, có nguyên ủy từ sụn nhẫn.
+Câu 168. Kẽ hở Killian là một vùng yếu tiềm tàng nằm giữa hai cấu trúc nào? 
+A. Cơ khít hầu trên và cơ khít hầu giữa. 
+B. Phần giáp-hầu và phần nhẫn-hầu của cơ khít hầu dưới. 
+C. Cơ khít hầu dưới và thực quản. 
+D. Cơ nâng màn khẩu cái và cơ căng màn khẩu cái.
+Đáp án: B 
+Giải thích: Kẽ hở Killian là một vùng yếu hình tam giác ở thành sau hầu, nằm giữa các thớ chếch của phần giáp-hầu và các thớ ngang của phần nhẫn-hầu (thuộc cơ khít hầu dưới). Đây là vị trí mà niêm mạc hầu có thể thoát vị ra ngoài, tạo thành túi Zenker (túi thừa hầu-thực quản).
+Câu 169. Cơ nào sau đây đi vào giữa cơ khít hầu trên và cơ khít hầu giữa? 
+A. Cơ vòi-hầu. 
+B. Cơ khẩu cái-hầu. 
+C. Cơ trâm-hầu và thần kinh lưỡi hầu (IX). 
+D. Cơ nâng màn khẩu cái.
+Đáp án: C 
+Giải thích: Có một khe hở giữa bờ dưới của cơ khít hầu trên và bờ trên của cơ khít hầu giữa. Cơ trâm-hầu và thần kinh lưỡi hầu (IX) đi qua khe hở này từ ngoài vào trong để đến thành hầu.
+Câu 170. Chức năng của cơ lưỡi gà là gì? 
+A. Nâng lưỡi gà. 
+B. Kéo lưỡi gà sang hai bên. 
+C. Làm ngắn, dày và nâng phần sau của khẩu cái mềm. 
+D. Đóng eo họng.
+Đáp án: C 
+Giải thích: Cơ lưỡi gà là một cơ nhỏ nằm ở đường giữa trong khẩu cái mềm. Khi co, nó không chỉ nâng lưỡi gà mà còn làm cho toàn bộ phần sau của khẩu cái mềm trở nên ngắn hơn, dày hơn và cứng hơn, giúp cho việc đóng eo hầu được kín và hiệu quả hơn.
+Câu 171. Case: Một bệnh nhân lớn tuổi than phiền nuốt nghẹn, cảm giác thức ăn mắc lại ở cổ và đôi khi bị sặc. Chụp X-quang nuốt cản quang cho thấy sự co thắt kéo dài của cơ thắt thực quản trên. Tình trạng này có thể do rối loạn chức năng của cơ nào? 
+A. Cơ khít hầu trên. 
+B. Cơ trâm-hầu. 
+C. Cơ nhẫn-hầu (thuộc cơ khít hầu dưới). 
+D. Cơ nâng màn khẩu cái.
+Đáp án: C 
+Giải thích: Cơ nhẫn-hầu là thành phần chính của cơ thắt thực quản trên. Bình thường, cơ này phải giãn ra một cách phối hợp trong khi nuốt để cho viên thức ăn đi qua. Nếu nó không giãn ra hoặc co thắt bất thường, sẽ gây ra triệu chứng nuốt khó ở vùng cổ, đúng như mô tả trong ca lâm sàng.
+Câu 172. Chức năng của cơ căng màn khẩu cái liên quan đến vòi tai là gì? 
+A. Kéo đóng lỗ vòi tai. 
+B. Nâng vòi tai lên. 
+C. Kéo thành trước của vòi tai ra trước và xuống dưới, làm mở vòi tai. 
+D. Không có chức năng liên quan đến vòi tai.
+Đáp án: C 
+Giải thích: Ngoài chức năng căng khẩu cái mềm, gân của cơ căng màn khẩu cái khi vòng qua móc chân bướm sẽ kéo vào thành trước-bên của phần sụn vòi tai. Động tác này giúp mở vòi tai, cho phép không khí đi vào hòm nhĩ để cân bằng áp suất. Đây là lý do tại sao các động tác nuốt hoặc ngáp (làm co cơ này) giúp làm hết ù tai khi đi máy bay.
+Câu 173. Gờ Passavant là một gờ cơ ngang ở thành sau hầu, được tạo ra bởi sự co của các thớ cơ nào và có vai trò gì? 
+A. Cơ khít hầu dưới; giúp đẩy thức ăn xuống. 
+B. Các thớ trên cùng của cơ khít hầu trên; giúp khẩu cái mềm áp vào để đóng eo hầu. 
+C. Cơ trâm-hầu; giúp nâng hầu. 
+D. Cơ vòi-hầu; giúp mở vòi tai.
+Đáp án: B 
+Giải thích: Gờ Passavant là một gờ cơ không hằng định, xuất hiện ở một số người khi nói hoặc nuốt. Nó được tạo bởi sự co của các thớ trên cùng của cơ khít hầu trên (đôi khi có sự tham gia của cơ khẩu cái-hầu). Gờ này nhô ra trước ở ngang mức khẩu cái mềm, tạo một điểm tựa để khẩu cái mềm áp vào, giúp cho việc đóng kín eo hầu được hoàn hảo hơn.
+Câu 174. Ba cơ nâng hầu chạy dọc là những cơ nào? 
+A. Cơ khít hầu trên, giữa, và dưới. 
+B. Cơ nâng màn khẩu cái, căng màn khẩu cái, và lưỡi gà. 
+C. Cơ trâm-hầu, khẩu cái-hầu, và vòi-hầu. 
+D. Cơ cằm-hầu, móng-hầu, và giáp-hầu.
+Đáp án: C 
+Giải thích: Các cơ của hầu được chia thành hai lớp: lớp vòng ngoài gồm ba cơ khít hầu, và lớp dọc trong gồm ba cơ nâng hầu là cơ trâm-hầu, cơ khẩu cái-hầu, và cơ vòi-hầu. Các cơ này có chức năng chính là kéo hầu lên trên và ra trước trong khi nuốt.
+Câu 175. Đám rối hầu, chi phối vận động và cảm giác cho hầu hết các cơ hầu và khẩu cái mềm, được tạo bởi các nhánh từ những thần kinh nào? 
+A. Thần kinh VII, IX, và X. 
+B. Thần kinh IX, X, và các sợi giao cảm cổ. 
+C. Thần kinh X, XI, và XII. 
+D. Thần kinh V3, IX, và X.
+Đáp án: B 
+Giải thích: Đám rối hầu là một mạng lưới thần kinh phức tạp nằm trên mặt ngoài của cơ khít hầu giữa. Nó được hình thành bởi sự kết hợp của: (1) các nhánh hầu của thần kinh lưỡi hầu (IX, chủ yếu mang sợi cảm giác), (2) các nhánh hầu của thần kinh lang thang (X, chủ yếu mang sợi vận động), và (3) các sợi giao cảm từ hạch giao cảm cổ trên (mang sợi vận mạch).
+Câu 176. Giai đoạn nào của quá trình nuốt là hoàn toàn không chủ ý (phản xạ)? 
+A. Giai đoạn miệng. 
+B. Giai đoạn hầu. 
+C. Giai đoạn thực quản. 
+D. Cả giai đoạn hầu và thực quản.
+Đáp án: D 
+Giải thích: Quá trình nuốt được chia làm 3 giai đoạn. Giai đoạn miệng (đưa viên thức ăn ra sau) là hoàn toàn chủ ý. Khi viên thức ăn chạm vào các cung khẩu cái, nó sẽ kích hoạt giai đoạn hầu, là một chuỗi phản xạ phức tạp và nhanh chóng, không thể dừng lại được. Giai đoạn thực quản (sóng nhu động đẩy thức ăn xuống dạ dày) cũng là một quá trình tự động, không chủ ý.
+        `;
+
+        function parseQuizData(text) {
+            const lines = text.split('\n').map(l => l.trim()).filter(l => l);
+            const questions = [];
+            let currentQ = null;
+            let skipMode = true;
+
+            lines.forEach(line => {
+                const isOptionA = line.match(/^A[\.\)]\s*(.*)/i);
+                const isOptionB = line.match(/^B[\.\)]\s*(.*)/i);
+                const isOptionC = line.match(/^C[\.\)]\s*(.*)/i);
+                const isOptionD = line.match(/^D[\.\)]\s*(.*)/i);
+                const isAnswer = line.match(/^Đáp án(?: đúng)?:\s*([A-D])/i);
+                const isQuestionHeader = line.match(/^Câu\s*(\d+)[^\.\:]*[\.\:]?\s*(.*)/i);
+
+                if (isQuestionHeader) {
+                    skipMode = false;
+                    let id = isQuestionHeader[1];
+                    let textPart = isQuestionHeader[2] || '';
+                    currentQ = { id: id, question: textPart, options: {}, answer: '' };
+                } else if (isAnswer) {
+                    if (currentQ) {
+                        currentQ.answer = isAnswer[1].toUpperCase();
+                        questions.push(currentQ);
+                        currentQ = null;
+                        skipMode = true; 
+                    }
+                } else if (!skipMode && currentQ) {
+                    if (isOptionA) currentQ.options['A'] = isOptionA[1].trim();
+                    else if (isOptionB) currentQ.options['B'] = isOptionB[1].trim();
+                    else if (isOptionC) currentQ.options['C'] = isOptionC[1].trim();
+                    else if (isOptionD) currentQ.options['D'] = isOptionD[1].trim();
+                    else if (!line.match(/^(CÂU HỎI TRẮC NGHIỆM|TEAMDRCAT|Tài liệu|Phần|Mục|Bảng|Case)/i)) {
+                        currentQ.question += (currentQ.question ? ' ' : '') + line;
+                    }
+                }
+            });
+            return questions;
+        }
+
+        function App() {
+            const [appState, setAppState] = useState('intro');
+            const [questions, setQuestions] = useState([]);
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [answers, setAnswers] = useState({});
+            const [flagged, setFlagged] = useState(new Set());
+            const [timeRemaining, setTimeRemaining] = useState(195 * 60); 
+            const [showMatrix, setShowMatrix] = useState(false);
+            const [isPaused, setIsPaused] = useState(false);
+            
+            const scrollContainerRef = useRef(null);
+
+            useEffect(() => {
+                setQuestions(parseQuizData(rawQuizData));
+            }, []);
+
+            useEffect(() => {
+                if (appState === 'result' && scrollContainerRef.current) {
+                    scrollContainerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }, [appState]);
+
+            useEffect(() => {
+                let timer;
+                if (appState === 'quiz' && !isPaused && timeRemaining > 0) {
+                    timer = setInterval(() => setTimeRemaining(p => p - 1), 1000);
+                } else if (timeRemaining <= 0 && appState === 'quiz') {
+                    setAppState('result');
+                }
+                return () => clearInterval(timer);
+            }, [appState, timeRemaining, isPaused]);
+
+            const formatTime = (seconds) => {
+                const h = Math.floor(seconds / 3600);
+                const m = Math.floor((seconds % 3600) / 60);
+                const s = seconds % 60;
+                if (h > 0) return `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+                return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+            };
+
+            const startQuiz = () => {
+                setAppState('quiz');
+                setAnswers({});
+                setFlagged(new Set());
+                setTimeRemaining(195 * 60);
+                setCurrentIndex(0);
+                setIsPaused(false);
+            };
+
+            const restartQuiz = () => {
+                setAppState('intro');
+                setAnswers({});
+                setFlagged(new Set());
+                setTimeRemaining(195 * 60);
+                setCurrentIndex(0);
+                setShowMatrix(false);
+                if (scrollContainerRef.current) {
+                    scrollContainerRef.current.scrollTo({ top: 0 });
+                }
+            };
+
+            const togglePause = () => { if (appState === 'quiz') setIsPaused(!isPaused); };
+
+            const handleSelectAnswer = (key) => {
+                if (answers[currentIndex] || appState !== 'quiz' || isPaused) return;
+                setAnswers(prev => ({ ...prev, [currentIndex]: key }));
+            };
+
+            const toggleFlag = () => {
+                const newFlagged = new Set(flagged);
+                if (newFlagged.has(currentIndex)) newFlagged.delete(currentIndex);
+                else newFlagged.add(currentIndex);
+                setFlagged(newFlagged);
+            };
+
+            const calculateScore = () => questions.reduce((acc, q, i) => (answers[i] === q.answer ? acc + 1 : acc), 0);
+
+            const getEncouragement = () => {
+                if(questions.length === 0) return null;
+                const score = calculateScore();
+                const percent = score / questions.length;
+                if (percent >= 0.9) return { title: "Hô Hấp Hoàn Hảo!", text: "Xuất sắc! Bạn đã nắm vững từng ngóc ngách từ mũi đến hầu. Đường thở kiến thức của bạn thật thông suốt!", icon: "fa-lungs", color: "text-sky-600 bg-sky-50 border-sky-200" };
+                if (percent >= 0.7) return { title: "Đường Thở Thông Suốt!", text: "Bạn đã làm rất tốt! Chỉ cần ôn lại một chút về các xoang hoặc nếp hầu là bạn sẽ đạt điểm tuyệt đối.", icon: "fa-stethoscope", color: "text-blue-500 bg-blue-50 border-blue-200" };
+                if (percent >= 0.5) return { title: "Coi Chừng Ngạt Mũi!", text: "Giải phẫu vùng đầu cổ khá phức tạp với nhiều khe và xoang. Hãy cố gắng xem lại bản đồ các khe mũi nhé!", icon: "fa-book-medical", color: "text-orange-500 bg-orange-50 border-orange-200" };
+                return { title: "Cần 'Khai Thông' Kiến Thức!", text: "Đừng nản chí! Hãy đọc kỹ giải thích trong tài liệu gốc để khơi thông lại hệ thống kiến thức và làm lại nhé!", icon: "fa-notes-medical", color: "text-red-500 bg-red-50 border-red-200" };
+            };
+
+            if (appState === 'intro') {
+                return (
+                    <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4">
+                        <div className="max-w-2xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-100">
+                            <div className="bg-sky-600 p-10 flex flex-col items-center text-white text-center">
+                                <div className="bg-white/20 p-5 rounded-full mb-5 shadow-inner"><i className="fa-solid fa-lungs text-5xl text-white"></i></div>
+                                <h1 className="text-3xl md:text-4xl font-extrabold uppercase tracking-tight mb-2">Giải Phẫu Mũi - Hầu</h1>
+                                <p className="text-sky-100 text-lg font-medium opacity-90 tracking-wide">TÀI LIỆU ĐƯỢC BIÊN SOẠN BỞI TEAMDRCAT</p>
+                            </div>
+                            <div className="p-10">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                    <div className="flex items-center gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-100 shadow-sm">
+                                        <div className="bg-blue-100 p-3 rounded-xl text-blue-600"><i className="fa-solid fa-list-check text-2xl"></i></div>
+                                        <div><p className="text-xs text-slate-400 font-bold uppercase">Tổng câu hỏi</p><p className="text-2xl font-black text-slate-800">{questions.length}</p></div>
+                                    </div>
+                                    <div className="flex items-center gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-100 shadow-sm">
+                                        <div className="bg-orange-100 p-3 rounded-xl text-orange-600"><i className="fa-regular fa-clock text-2xl"></i></div>
+                                        <div><p className="text-xs text-slate-400 font-bold uppercase">Thời gian</p><p className="text-2xl font-black text-slate-800">195 Phút</p></div>
+                                    </div>
+                                </div>
+                                <div className="bg-sky-50 rounded-2xl p-6 mb-10 border border-sky-100 flex items-start gap-4 text-sky-800">
+                                    <i className="fa-solid fa-circle-exclamation shrink-0 mt-1 text-xl"></i>
+                                    <div className="text-sm leading-relaxed">
+                                        <p className="font-bold mb-1">Hướng dẫn làm bài:</p>
+                                        <ul className="list-disc pl-5 space-y-1">
+                                            <li>Kết quả đúng/sai sẽ hiển thị <strong className="text-sky-700">ngay lập tức</strong> khi chọn.</li>
+                                            <li>Khi đã chọn, bạn <strong className="text-sky-700">không thể thay đổi</strong> đáp án của câu đó.</li>
+                                            <li>Sử dụng nút <strong className="text-sky-700">Đánh dấu cờ</strong> để lưu lại những câu khó.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <button onClick={startQuiz} className="w-full bg-sky-600 hover:bg-sky-700 text-white text-xl font-bold py-5 rounded-2xl transition-all shadow-lg hover:shadow-sky-600/40 flex items-center justify-center gap-3 uppercase tracking-wide">
+                                    <i className="fa-solid fa-play text-xl"></i> Bắt đầu làm bài
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            const currentQ = questions[currentIndex];
+            const hasAnsweredCurrent = !!answers[currentIndex];
+            const msg = getEncouragement();
+
+            return (
+                <div className="min-h-screen bg-slate-50 flex flex-col md:flex-row">
+                    {showMatrix && <div className="fixed inset-0 bg-slate-900/60 z-20 md:hidden backdrop-blur-sm" onClick={() => setShowMatrix(false)}></div>}
+                    
+                    <aside className={`fixed md:sticky top-0 right-0 h-screen w-[360px] md:w-[450px] bg-white border-l border-slate-200 z-30 flex flex-col transition-transform duration-300 ${showMatrix ? 'translate-x-0' : 'translate-x-full md:translate-x-0'} md:order-2 shadow-2xl md:shadow-none`}>
+                        <div className="p-6 border-b flex justify-between items-center bg-white sticky top-0">
+                            <h2 className="font-black text-slate-800 flex items-center gap-2 uppercase tracking-tighter text-lg"><i className="fa-solid fa-book-open text-xl text-sky-600"></i> Danh sách câu hỏi</h2>
+                            <button className="md:hidden text-slate-400 p-2 bg-slate-100 rounded-full hover:bg-slate-200 transition-colors" onClick={() => setShowMatrix(false)}><i className="fa-solid fa-xmark text-xl"></i></button>
+                        </div>
+                        <div className="flex-1 overflow-y-auto p-6 custom-scrollbar grid grid-cols-6 gap-3 content-start">
+                            {questions.map((q, i) => {
+                                let style = "bg-slate-50 text-slate-400 border-slate-200";
+                                if (!!answers[i]) style = answers[i] === questions[i].answer ? "bg-emerald-100 text-emerald-700 border-emerald-300" : "bg-red-100 text-red-700 border-red-300";
+                                if (currentIndex === i && appState !== 'review') style += " ring-2 ring-sky-500 ring-offset-2";
+                                if (flagged.has(i)) style += " !border-purple-400 !bg-purple-50 text-purple-600";
+                                return (
+                                    <button key={i} onClick={() => { if (appState === 'review') { document.getElementById(`review-q-${i}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); } else { setCurrentIndex(i); } if(window.innerWidth < 768) setShowMatrix(false); }} className={`h-12 w-full rounded-xl text-sm font-extrabold border-2 transition-all relative flex items-center justify-center hover:brightness-95 ${style}`}>
+                                        {i + 1}
+                                        {flagged.has(i) && <div className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 bg-purple-500 rounded-full border-2 border-white shadow-sm"></div>}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                        <div className="p-6 border-t bg-slate-50">
+                            {appState === 'quiz' ? (
+                                <button onClick={() => setAppState('result')} className="w-full bg-slate-900 text-white font-bold py-4 rounded-xl shadow-lg flex items-center justify-center gap-2 uppercase tracking-wider hover:bg-slate-800 transition-colors"><i className="fa-solid fa-paper-plane text-lg"></i> Nộp bài</button>
+                            ) : appState === 'review' ? (
+                                <button onClick={() => setAppState('result')} className="w-full bg-slate-900 text-white font-bold py-4 rounded-xl shadow-lg flex items-center justify-center gap-2 uppercase tracking-wider hover:bg-slate-800 transition-colors"><i className="fa-solid fa-arrow-left text-lg"></i> Về bảng điểm</button>
+                            ) : (
+                                <button onClick={restartQuiz} className="w-full bg-sky-600 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-sky-700 transition-colors"><i className="fa-solid fa-rotate-right text-lg"></i> Làm lại từ đầu</button>
+                            )}
+                        </div>
+                    </aside>
+
+                    <main className="flex-1 flex flex-col h-screen md:order-1 overflow-hidden">
+                        <header className="bg-white border-b px-6 py-4 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+                            <div className="flex items-center gap-4">
+                                <div className="w-12 h-12 bg-sky-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-sky-200"><i className="fa-solid fa-lungs text-2xl"></i></div>
+                                <div className="hidden sm:block"><h1 className="text-sm font-black text-slate-800 uppercase tracking-tight">Giải Phẫu Mũi - Hầu</h1><p className="text-[11px] text-slate-400 font-bold uppercase tracking-widest">Tài liệu bởi TeamDrCat</p></div>
+                            </div>
+                            <div className="flex items-center gap-4">
+                                {appState === 'quiz' && (
+                                    <React.Fragment>
+                                        <div className={`px-5 py-2.5 rounded-2xl font-mono text-xl font-black border-2 flex items-center gap-2 ${timeRemaining < 300 ? 'bg-red-50 border-red-200 text-red-600 animate-pulse' : 'bg-slate-50 border-slate-200 text-slate-700'}`}>
+                                            <i className="fa-regular fa-clock text-xl"></i> {formatTime(timeRemaining)}
+                                        </div>
+                                        <button onClick={togglePause} className="p-3 bg-slate-100 rounded-2xl hover:bg-slate-200 transition-colors text-sky-600">
+                                            {isPaused ? <i className="fa-solid fa-play text-xl"></i> : <i className="fa-solid fa-pause text-xl"></i>}
+                                        </button>
+                                    </React.Fragment>
+                                )}
+                                {appState === 'review' && <div className="px-5 py-2.5 rounded-2xl font-bold bg-orange-100 text-orange-700 flex items-center gap-2"><i className="fa-solid fa-eye text-lg"></i> <span className="hidden sm:inline">Chế độ xem lại</span></div>}
+                                <button className="md:hidden bg-sky-50 text-sky-600 px-4 py-3 font-bold rounded-2xl flex items-center gap-2" onClick={() => setShowMatrix(true)}><i className="fa-solid fa-bars text-lg"></i></button>
+                            </div>
+                        </header>
+
+                        <div ref={scrollContainerRef} className="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar">
+                            <div className="max-w-4xl mx-auto w-full pb-8">
+                                {isPaused ? (
+                                    <div className="bg-white rounded-3xl p-16 text-center shadow-xl border border-slate-100 animate-in fade-in zoom-in duration-300 mt-10">
+                                        <div className="w-24 h-24 bg-sky-50 text-sky-600 rounded-full flex items-center justify-center mx-auto mb-8"><i className="fa-solid fa-pause text-5xl"></i></div>
+                                        <h2 className="text-3xl font-black text-slate-800 mb-4">Bài thi đang tạm dừng</h2>
+                                        <button onClick={togglePause} className="bg-sky-600 text-white px-12 py-4 rounded-2xl font-bold text-xl shadow-lg shadow-sky-200 hover:bg-sky-700 transition-all">Tiếp tục ngay</button>
+                                    </div>
+                                ) : appState === 'result' ? (
+                                    <div className="space-y-8 animate-in slide-in-from-bottom-8 duration-500 mt-4">
+                                        <div className="bg-white p-10 md:p-12 rounded-[2rem] text-center shadow-xl border border-slate-100 relative overflow-hidden">
+                                            <div className="absolute top-0 left-0 w-full h-2 bg-emerald-500"></div>
+                                            <div className="w-24 h-24 bg-emerald-500 text-white rounded-full flex items-center justify-center text-5xl mx-auto mb-6 shadow-lg border-4 border-emerald-50"><i className="fa-solid fa-shield-halved text-4xl"></i></div>
+                                            <h2 className="text-3xl font-black text-slate-800 mb-6">Hoàn thành bài test!</h2>
+                                            {msg && <div className={`p-6 rounded-2xl border mb-8 flex flex-col items-center gap-2 ${msg.color}`}><i className={`fa-solid ${msg.icon} text-4xl mb-1 opacity-80`}></i><h3 className="text-xl font-black uppercase tracking-wide">{msg.title}</h3><p className="text-base font-medium opacity-90 max-w-lg">{msg.text}</p></div>}
+                                            <div className="flex flex-col items-center gap-1 mb-8"><div className="flex items-baseline gap-2"><span className="text-7xl font-black text-slate-900 tracking-tighter">{calculateScore()}</span><span className="text-2xl font-bold text-slate-300">/ {questions.length}</span></div><p className="text-slate-400 font-bold uppercase tracking-widest text-xs">Điểm số của bạn</p></div>
+                                            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-10">
+                                                <div className="bg-emerald-50 p-3 rounded-xl border border-emerald-100"><p className="text-[10px] font-black text-emerald-600 uppercase mb-1">Đúng</p><p className="text-xl font-black text-emerald-700">{calculateScore()}</p></div>
+                                                <div className="bg-red-50 p-3 rounded-xl border border-red-100"><p className="text-[10px] font-black text-red-600 uppercase mb-1">Sai</p><p className="text-xl font-black text-red-700">{Object.keys(answers).length - calculateScore()}</p></div>
+                                                <div className="bg-slate-50 p-3 rounded-xl border border-slate-100"><p className="text-[10px] font-black text-slate-400 uppercase mb-1">Bỏ qua</p><p className="text-xl font-black text-slate-500">{questions.length - Object.keys(answers).length}</p></div>
+                                                <div className="bg-purple-50 p-3 rounded-xl border border-purple-100"><p className="text-[10px] font-black text-purple-600 uppercase mb-1">Cờ</p><p className="text-xl font-black text-purple-700">{flagged.size}</p></div>
+                                            </div>
+                                            <button onClick={restartQuiz} className="w-full bg-slate-900 hover:bg-slate-800 text-white text-lg font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg hover:shadow-slate-500/30 uppercase tracking-wide mb-3"><i className="fa-solid fa-rotate-right text-xl"></i> Làm lại bài test</button>
+                                            <button onClick={() => { setAppState('review'); setCurrentIndex(0); }} className="w-full bg-sky-100 hover:bg-sky-200 text-sky-700 text-lg font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all uppercase tracking-wide"><i className="fa-solid fa-eye text-xl"></i> Xem lại bài làm</button>
+                                        </div>
+                                    </div>
+                                ) : appState === 'review' ? (
+                                    <div className="space-y-6 animate-in fade-in duration-300">
+                                        <div className="bg-orange-50 p-4 rounded-2xl border border-orange-200 flex items-center justify-between shadow-sm sticky top-0 z-20"><h2 className="text-lg font-black text-orange-800 uppercase tracking-tight"><i className="fa-solid fa-list-check mr-2"></i> Danh sách tất cả câu hỏi</h2></div>
+                                        {questions.length > 0 ? questions.map((q, index) => {
+                                            const isSelected = !!answers[index];
+                                            const isCorrect = answers[index] === q.answer;
+                                            return (
+                                                <div key={index} id={`review-q-${index}`} className={`bg-white rounded-[1.5rem] shadow-sm border-2 p-6 md:p-8 relative overflow-hidden ${isSelected ? (isCorrect ? 'border-emerald-200' : 'border-red-200') : 'border-slate-200'}`}>
+                                                    <div className="flex justify-between items-center mb-6">
+                                                        <div className="flex items-center gap-3">
+                                                            <span className={`px-4 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest text-white shadow-sm ${isSelected ? (isCorrect ? 'bg-emerald-500' : 'bg-red-500') : 'bg-slate-400'}`}>Câu {q.id}</span>
+                                                            {isSelected ? (isCorrect ? <span className="text-emerald-600 font-bold text-sm"><i className="fa-solid fa-check mr-1"></i>Đúng</span> : <span className="text-red-600 font-bold text-sm"><i className="fa-solid fa-xmark mr-1"></i>Sai</span>) : <span className="text-slate-500 font-bold text-sm"><i className="fa-solid fa-minus mr-1"></i>Chưa trả lời</span>}
+                                                        </div>
+                                                    </div>
+                                                    <h3 className="text-lg md:text-xl font-bold text-slate-800 leading-snug mb-6">{q.question}</h3>
+                                                    <div className="grid gap-3">
+                                                        {['A', 'B', 'C', 'D'].map(key => {
+                                                            const label = q.options[key];
+                                                            if (!label) return null;
+                                                            const isUserChoice = answers[index] === key;
+                                                            const isCorrectOption = q.answer === key;
+                                                            let stateStyle = "border-slate-200 bg-slate-50 text-slate-500 opacity-70 grayscale";
+                                                            if (isCorrectOption) stateStyle = "bg-emerald-50 border-emerald-500 text-emerald-800 shadow-sm ring-1 ring-emerald-500";
+                                                            else if (isUserChoice) stateStyle = "bg-red-50 border-red-500 text-red-800 shadow-sm";
+                                                            return (
+                                                                <div key={key} className={`w-full p-4 rounded-xl border-2 text-left flex items-center gap-4 relative ${stateStyle}`}>
+                                                                    <span className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-base shrink-0 ${isCorrectOption ? 'bg-emerald-500 text-white border-emerald-500' : isUserChoice ? 'bg-red-500 text-white border-red-500' : 'bg-white text-slate-500 border-2 border-slate-200'}`}>{key}</span>
+                                                                    <span className="text-base font-medium leading-normal flex-1 pr-8">{label}</span>
+                                                                    {isCorrectOption && <i className="fa-solid fa-circle-check text-2xl text-emerald-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                                    {isUserChoice && !isCorrectOption && <i className="fa-solid fa-circle-xmark text-2xl text-red-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                                </div>
+                                                            );
+                                                        })}
+                                                    </div>
+                                                </div>
+                                            );
+                                        }) : (
+                                            <div className="bg-red-50 text-red-600 p-8 rounded-2xl text-center border-2 border-red-200">
+                                                <i className="fa-solid fa-triangle-exclamation text-4xl mb-3"></i>
+                                                <h3 className="text-xl font-bold">Chưa có dữ liệu câu hỏi</h3>
+                                            </div>
+                                        )}
+                                    </div>
+                                ) : (
+                                    <div className="space-y-4">
+                                        {questions.length > 0 ? (
+                                            <div className="bg-white rounded-[1.5rem] shadow-sm border border-slate-200 p-6 md:p-8 relative overflow-hidden">
+                                                <div className="flex justify-between items-center mb-6">
+                                                    <div className="flex items-center gap-2">
+                                                        <span className="bg-sky-600 text-white px-4 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest shadow-sm">Câu {currentQ?.id}</span>
+                                                        <span className="text-slate-400 font-bold text-xs tracking-widest uppercase">/ {questions.length}</span>
+                                                    </div>
+                                                    <button onClick={toggleFlag} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border ${flagged.has(currentIndex) ? 'bg-purple-50 border-purple-400 text-purple-600' : 'bg-white border-slate-200 text-slate-400 hover:text-slate-600'}`}><i className="fa-solid fa-flag text-sm"></i><span className="hidden sm:inline">Đánh dấu</span></button>
+                                                </div>
+                                                <h3 className="text-lg md:text-xl font-bold text-slate-800 leading-snug mb-6">{currentQ?.question}</h3>
+                                                <div className="grid gap-3">
+                                                    {['A', 'B', 'C', 'D'].map(key => {
+                                                        const label = currentQ?.options[key];
+                                                        if (!label) return null;
+                                                        const isSelected = answers[currentIndex] === key;
+                                                        const isCorrect = currentQ.answer === key;
+                                                        const showAnswerState = hasAnsweredCurrent;
+                                                        let stateStyle = "border-slate-200 bg-white hover:border-sky-300 hover:bg-sky-50/50";
+                                                        if (showAnswerState) {
+                                                            if (isCorrect) stateStyle = "bg-emerald-50 border-emerald-500 text-emerald-800 shadow-sm";
+                                                            else if (isSelected) stateStyle = "bg-red-50 border-red-500 text-red-800 shadow-sm";
+                                                            else stateStyle = "opacity-50 border-slate-100 bg-slate-50 grayscale";
+                                                        }
+                                                        return (
+                                                            <button key={key} onClick={() => handleSelectAnswer(key)} disabled={showAnswerState} className={`group w-full p-4 rounded-xl border-2 text-left flex items-center gap-4 option-transition relative ${stateStyle}`}>
+                                                                <span className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-base shrink-0 transition-all ${showAnswerState ? (isCorrect ? 'bg-emerald-500 text-white border-emerald-500' : isSelected ? 'bg-red-500 text-white border-red-500' : 'bg-slate-200 text-slate-400 border-slate-200') : 'bg-white text-slate-500 border-2 border-slate-200 group-hover:bg-sky-600 group-hover:text-white group-hover:border-sky-600'}`}>{key}</span>
+                                                                <span className="text-base font-medium leading-normal flex-1 pr-8">{label}</span>
+                                                                {showAnswerState && isCorrect && <i className="fa-solid fa-circle-check text-2xl text-emerald-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                                {showAnswerState && isSelected && !isCorrect && <i className="fa-solid fa-circle-xmark text-2xl text-red-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                            </button>
+                                                        );
+                                                    })}
+                                                </div>
+                                            </div>
+                                        ) : (
+                                            <div className="bg-red-50 text-red-600 p-8 rounded-2xl text-center border-2 border-red-200 mt-10">
+                                                <i className="fa-solid fa-triangle-exclamation text-4xl mb-3"></i>
+                                                <h3 className="text-xl font-bold">Chưa có dữ liệu câu hỏi</h3>
+                                                <p className="mt-2">Đang nạp dữ liệu. Vui lòng kiểm tra mã nguồn (index.html) xem biến <b>rawQuizData</b> đã được nạp chưa.</p>
+                                            </div>
+                                        )}
+
+                                        {questions.length > 0 && (
+                                            <div className="flex items-center justify-between gap-4 pt-4 pb-20 md:pb-4">
+                                                <button onClick={() => setCurrentIndex(p => Math.max(0, p - 1))} disabled={currentIndex === 0} className="flex-1 bg-white border border-slate-200 px-6 py-3.5 rounded-xl font-bold text-slate-500 hover:text-slate-800 disabled:opacity-0 transition-all flex items-center justify-center gap-2 uppercase tracking-wide text-xs"><i className="fa-solid fa-chevron-left text-sm"></i> <span className="hidden sm:inline">Câu trước</span></button>
+                                                <button onClick={() => setCurrentIndex(p => Math.min(questions.length - 1, p + 1))} disabled={currentIndex === questions.length - 1} className="flex-1 bg-white border border-slate-200 px-6 py-3.5 rounded-xl font-bold text-slate-800 hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm flex items-center justify-center gap-2 uppercase tracking-wide text-xs"><span className="hidden sm:inline">Câu tiếp</span> <i className="fa-solid fa-chevron-right text-sm"></i></button>
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </main>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
